@@ -63,6 +63,27 @@ test_that("custom scalar translated correctly", {
   )
 })
 
+test_that("is_distinct_from avoids boolean values", {
+  con <- simulate_teradata()
+
+  # `filter_out()` emits `is_distinct_from(<predicate>, TRUE)`
+  expect_translation(
+    con,
+    is_distinct_from(x == "foo", TRUE),
+    "CASE WHEN (\"x\" = 'foo') THEN 0 ELSE 1 END = 1"
+  )
+
+  # Otherwise falls back to the base translation, which is standard SQL
+  expect_translation(
+    con,
+    is_distinct_from(x, y),
+    paste0(
+      "CASE WHEN ((\"x\") = (\"y\")) OR ((\"x\") IS NULL AND (\"y\") IS NULL) ",
+      "THEN 0 ELSE 1 END = 1"
+    )
+  )
+})
+
 test_that("custom bitwise operations translated correctly", {
   con <- dialect_teradata()
 

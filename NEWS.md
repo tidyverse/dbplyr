@@ -15,6 +15,8 @@
 * New `sql_table_create()` generic for backends that need custom `CREATE TABLE` syntax (#1867).
 * `summarise()` once again allows calling a function with the same name as a variable created earlier in the same `summarise()`, e.g. `summarise(sum = sum(x), sum2 = sum(x^2))` (#1859).
 
+* `filter_out()` now works with Teradata, which lacks a boolean type: `sql_translation()` for the Teradata backend gains an `is_distinct_from()` translation that avoids treating a predicate as a value (#1860).
+
 # dbplyr 2.6.0
 
 ## Lifecycle changes
