@@ -1,5 +1,7 @@
 # dbplyr (development version)
 
+* `filter_out()` now works with Teradata, which lacks a boolean type: `sql_translation()` for the Teradata backend gains an `is_distinct_from()` translation that avoids treating a predicate as a value (#1860).
+
 # dbplyr 2.6.0
 
 ## Lifecycle changes

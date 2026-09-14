@@ -186,6 +186,13 @@
       SELECT *
       FROM "df"
       WHERE (CASE WHEN (("x" = 1.0 AND "y" = 3.0) = (TRUE)) OR (("x" = 1.0 AND "y" = 3.0) IS NULL AND (TRUE) IS NULL) THEN 0 ELSE 1 END = 1)
+    Code
+      filter_out_backend(simulate_teradata())
+    Output
+      <SQL>
+      SELECT "df".*
+      FROM "df"
+      WHERE (CASE WHEN ("x" = 1.0 AND "y" = 3.0) THEN 0 ELSE 1 END = 1)
 
 # filter_out errors for named input
 
