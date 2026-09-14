@@ -161,10 +161,7 @@ sql_translation.sql_dialect_teradata <- function(con) {
       paste0 = sql_paste_infix("", "||", function(x) x),
       row_number = win_rank("ROW_NUMBER", empty_order = TRUE),
       is_distinct_from = function(x, y) {
-        # Teradata has no boolean type, so a predicate like `"x" = 1` can't
-        # be used as a value. For `is_distinct_from(<predicate>, TRUE)` —
-        # emitted by `filter_out()` — a predicate alone is enough because an
-        # UNKNOWN condition falls through to ELSE (#1860)
+        # Teradata has no boolean type, so a predicate like `"x" = 1` can't be used as a value.
         if (is_true(y == "TRUE")) {
           sql_glue("CASE WHEN ({x}) THEN 0 ELSE 1 END = 1")
         } else {
