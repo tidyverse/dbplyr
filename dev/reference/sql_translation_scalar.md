@@ -10,6 +10,10 @@ to define how R functions should be translated to SQL.
 - `sql_prefix()` creates SQL prefix functions like `ABS()`, `SQRT()`.
 
 - `sql_cast()` creates SQL cast expressions like `CAST(x AS type)`.
+  Backends can customise the generated SQL by implementing a method for
+  the
+  [`sql_cast_clause()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
+  generic.
 
 - `sql_try_cast()` creates SQL try_cast expressions (for safe casting).
 

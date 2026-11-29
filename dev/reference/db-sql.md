@@ -112,6 +112,8 @@ sql_query_rows(con, sql, ...)
 
 sql_returning_cols(con, cols, table, ...)
 
+sql_cast_clause(con, x, type)
+
 sql_query_multi_join(
   con,
   x,
@@ -161,6 +163,16 @@ sql_query_set_op(con, x, y, method, ..., lvl = 0)
 
 sql_query_union(con, x, unions, ..., lvl = 0)
 ```
+
+## Arguments
+
+- x:
+
+  SQL expression to cast.
+
+- type:
+
+  SQL type name as a string.
 
 ## See also
 

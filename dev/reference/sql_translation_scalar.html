@@ -5,6 +5,8 @@ to define how R functions should be translated to SQL.
 sql_infix() creates SQL infix operators like +, -, *, /.
 sql_prefix() creates SQL prefix functions like ABS(), SQRT().
 sql_cast() creates SQL cast expressions like CAST(x AS type).
+Backends can customise the generated SQL by implementing a method for
+the sql_cast_clause() generic.
 sql_try_cast() creates SQL try_cast expressions (for safe casting).
 sql_log() creates a SQL logarithm function with optional base.
 sql_cot() creates a SQL cotangent function (as 1 / TAN(x)).
@@ -17,6 +19,8 @@ to define how R functions should be translated to SQL.
 sql_infix() creates SQL infix operators like +, -, *, /.
 sql_prefix() creates SQL prefix functions like ABS(), SQRT().
 sql_cast() creates SQL cast expressions like CAST(x AS type).
+Backends can customise the generated SQL by implementing a method for
+the sql_cast_clause() generic.
 sql_try_cast() creates SQL try_cast expressions (for safe casting).
 sql_log() creates a SQL logarithm function with optional base.
 sql_cot() creates a SQL cotangent function (as 1 / TAN(x)).
@@ -88,7 +92,9 @@ numbers.
 implementing a new backend. They are typically used within <code><a href="sql_variant.html">sql_translator()</a></code>
 to define how R functions should be translated to SQL.</p><ul><li><p><code>sql_infix()</code> creates SQL infix operators like <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>.</p></li>
 <li><p><code>sql_prefix()</code> creates SQL prefix functions like <code>ABS()</code>, <code>SQRT()</code>.</p></li>
-<li><p><code>sql_cast()</code> creates SQL cast expressions like <code>CAST(x AS type)</code>.</p></li>
+<li><p><code>sql_cast()</code> creates SQL cast expressions like <code>CAST(x AS type)</code>.
+Backends can customise the generated SQL by implementing a method for
+the <code><a href="db-sql.html">sql_cast_clause()</a></code> generic.</p></li>
 <li><p><code>sql_try_cast()</code> creates SQL try_cast expressions (for safe casting).</p></li>
 <li><p><code>sql_log()</code> creates a SQL logarithm function with optional base.</p></li>
 <li><p><code>sql_cot()</code> creates a SQL cotangent function (as <code>1 / TAN(x)</code>).</p></li>

@@ -2,6 +2,14 @@
 
 ## dbplyr (development version)
 
+- [`sql_cast()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_scalar.md)
+  now generates SQL via the new
+  [`sql_cast_clause()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
+  generic, so backends can customise cast syntax. The Postgres backend
+  uses this to generate the more compact `::` operator,
+  e.g. `("x")::INTEGER`
+  ([\#1875](https://github.com/tidyverse/dbplyr/issues/1875)).
+
 - The SAP HANA backend now creates temporary tables with
   `CREATE LOCAL TEMPORARY COLUMN TABLE`, so
   [`copy_to()`](https://dplyr.tidyverse.org/reference/copy_to.html) and

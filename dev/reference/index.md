@@ -245,6 +245,7 @@ Documentation for authors of new dbplyr backends
   [`sql_indent_subquery()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
   [`sql_query_rows()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
   [`sql_returning_cols()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
+  [`sql_cast_clause()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
   [`sql_query_multi_join()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
   [`sql_query_join()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
   [`sql_query_select()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)

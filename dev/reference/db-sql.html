@@ -157,7 +157,7 @@ sql_returning_cols() generates SQL for a RETURNING clause
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>SQL generation generics</h1>
-      <small class="dont-index">Source: <a href="https://github.com/tidyverse/dbplyr/blob/main/R/db-sql.R" class="external-link"><code>R/db-sql.R</code></a>, <a href="https://github.com/tidyverse/dbplyr/blob/main/R/query-join.R" class="external-link"><code>R/query-join.R</code></a>, <a href="https://github.com/tidyverse/dbplyr/blob/main/R/query-rf-join.R" class="external-link"><code>R/query-rf-join.R</code></a>, and 4 more</small>
+      <small class="dont-index">Source: <a href="https://github.com/tidyverse/dbplyr/blob/main/R/db-sql.R" class="external-link"><code>R/db-sql.R</code></a>, <a href="https://github.com/tidyverse/dbplyr/blob/main/R/translate-sql-scalar.R" class="external-link"><code>R/translate-sql-scalar.R</code></a>, <a href="https://github.com/tidyverse/dbplyr/blob/main/R/query-join.R" class="external-link"><code>R/query-join.R</code></a>, and 5 more</small>
       <div class="d-none name"><code>db-sql.Rd</code></div>
     </div>
 
@@ -234,6 +234,8 @@ queries.</p></li>
 <span></span>
 <span><span class="fu">sql_returning_cols</span><span class="op">(</span><span class="va">con</span>, <span class="va">cols</span>, <span class="va">table</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
+<span><span class="fu">sql_cast_clause</span><span class="op">(</span><span class="va">con</span>, <span class="va">x</span>, <span class="va">type</span><span class="op">)</span></span>
+<span></span>
 <span><span class="fu">sql_query_multi_join</span><span class="op">(</span></span>
 <span>  <span class="va">con</span>,</span>
 <span>  <span class="va">x</span>,</span>
@@ -284,6 +286,18 @@ queries.</p></li>
 <span><span class="fu">sql_query_union</span><span class="op">(</span><span class="va">con</span>, <span class="va">x</span>, <span class="va">unions</span>, <span class="va">...</span>, lvl <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
+<dd><p>SQL expression to cast.</p></dd>
+
+
+<dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
+<dd><p>SQL type name as a string.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other generic:
