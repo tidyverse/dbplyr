@@ -45,6 +45,11 @@ sql_dialect.RedshiftConnection <- function(con) {
 sql_dialect.Redshift <- sql_dialect.RedshiftConnection
 
 #' @export
+sql_escape_string.sql_dialect_redshift <- function(con, x) {
+  sql_quote(x, "'", backslash = TRUE)
+}
+
+#' @export
 dbplyr_edition.RedshiftConnection <- function(con) {
   2L
 }
@@ -54,6 +59,19 @@ dbplyr_edition.Redshift <- dbplyr_edition.RedshiftConnection
 redshift_round <- function(x, digits = 0L) {
   digits <- as.integer(digits)
   sql_glue("ROUND(({x})::float, {digits})")
+}
+
+# Redshift doesn't support MAKE_INTERVAL(), so build an interval from a
+# string literal instead.
+# https://docs.aws.amazon.com/redshift/latest/dg/r_interval_data_types.html
+redshift_period <- function(x, unit) {
+  if (is.numeric(x)) {
+    interval <- paste0(x, " ", unit)
+    sql_glue("CAST({interval} AS INTERVAL)")
+  } else {
+    suffix <- paste0(" ", unit)
+    sql_glue("CAST(({x}) || {suffix} AS INTERVAL)")
+  }
 }
 
 #' @export
@@ -88,6 +106,15 @@ sql_translation.sql_dialect_redshift <- function(con) {
       str_replace_all = function(string, pattern, replacement) {
         sql_glue("REGEXP_REPLACE({string}, {pattern}, {replacement})")
       },
+
+      # lubridate -------------------------------------------------------------
+      seconds = function(x) redshift_period(x, "seconds"),
+      minutes = function(x) redshift_period(x, "minutes"),
+      hours = function(x) redshift_period(x, "hours"),
+      days = function(x) redshift_period(x, "days"),
+      weeks = function(x) redshift_period(x, "weeks"),
+      months = function(x) redshift_period(x, "months"),
+      years = function(x) redshift_period(x, "years"),
 
       # clock ---------------------------------------------------------------
       add_days = function(x, n, ...) {
@@ -198,4 +225,9 @@ sql_values_subquery.sql_dialect_redshift <- function(
   ...
 ) {
   sql_values_subquery_union(con, df, types = types, lvl = lvl)
+}
+
+#' @export
+sql_escape_infinity.sql_dialect_redshift <- function(con, x) {
+  ifelse(x > 0, "'Infinity'", "'-Infinity'")
 }

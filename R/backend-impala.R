@@ -40,6 +40,11 @@ sql_dialect.Impala <- function(con) {
 }
 
 #' @export
+sql_escape_string.sql_dialect_impala <- function(con, x) {
+  sql_quote(x, "'", backslash = TRUE)
+}
+
+#' @export
 dbplyr_edition.Impala <- function(con) {
   2L
 }
@@ -69,4 +74,9 @@ sql_table_analyze.sql_dialect_impala <- function(con, table, ...) {
   # Using COMPUTE STATS instead of ANALYZE as recommended in this article
   # https://www.cloudera.com/documentation/enterprise/5-9-x/topics/impala_compute_stats.html
   sql_glue2(con, "COMPUTE STATS {.tbl table}")
+}
+
+#' @export
+sql_escape_infinity.sql_dialect_impala <- function(con, x) {
+  ifelse(x > 0, "CAST('inf' AS DOUBLE)", "CAST('-inf' AS DOUBLE)")
 }

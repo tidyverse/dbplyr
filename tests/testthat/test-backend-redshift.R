@@ -2,6 +2,11 @@ test_that("simulate_redshift() still works", {
   expect_translation(simulate_redshift(), x + 1, '"x" + 1.0')
 })
 
+test_that("string literals escape backslashes and quotes", {
+  expect_equal(escape("a\\b", con = dialect_redshift()), sql("'a\\\\b'"))
+  expect_equal(escape("a\\'b", con = dialect_redshift()), sql("'a\\\\\\'b'"))
+})
+
 test_that("defaults to postgres translations", {
   con <- dialect_redshift()
   expect_translation(con, log10(x), 'LOG("x")')
@@ -83,6 +88,20 @@ test_that("copy_inline uses UNION ALL", {
     copy_inline(con, y |> slice(0), types = types) |> remote_query()
     copy_inline(con, y, types = types) |> remote_query()
   })
+})
+
+test_that("lubridate period functions translated correctly", {
+  con <- dialect_redshift()
+
+  expect_translation(con, seconds(x), 'CAST(("x") || \' seconds\' AS INTERVAL)')
+  expect_translation(con, minutes(x), 'CAST(("x") || \' minutes\' AS INTERVAL)')
+  expect_translation(con, hours(x), 'CAST(("x") || \' hours\' AS INTERVAL)')
+  expect_translation(con, days(x), 'CAST(("x") || \' days\' AS INTERVAL)')
+  expect_translation(con, weeks(x), 'CAST(("x") || \' weeks\' AS INTERVAL)')
+  expect_translation(con, months(x), 'CAST(("x") || \' months\' AS INTERVAL)')
+  expect_translation(con, years(x), 'CAST(("x") || \' years\' AS INTERVAL)')
+
+  expect_translation(con, days(1), "CAST('1 days' AS INTERVAL)")
 })
 
 test_that("custom clock functions translated correctly", {
@@ -193,4 +212,8 @@ test_that("window functions with redshift specific error message", {
     translate_sql(median(x, na.rm = TRUE), window = TRUE, con = con),
     "Redshift"
   )
+})
+
+test_that("can escape Inf", {
+  expect_equal(escape(Inf, con = dialect_redshift()), sql("'Infinity'"))
 })

@@ -2,6 +2,11 @@ test_that("simulate_impala() still works", {
   expect_translation(simulate_impala(), x + 1, "`x` + 1.0")
 })
 
+test_that("string literals escape backslashes and quotes", {
+  expect_equal(escape("a\\b", con = dialect_impala()), sql("'a\\\\b'"))
+  expect_equal(escape("a\\'b", con = dialect_impala()), sql("'a\\\\\\'b'"))
+})
+
 test_that("custom scalar functions translated correctly", {
   con <- dialect_impala()
 
@@ -24,4 +29,11 @@ test_that("generates custom sql", {
   con <- dialect_impala()
 
   expect_snapshot(sql_table_analyze(con, in_schema("schema", "tbl")))
+})
+
+test_that("can escape Inf", {
+  expect_equal(
+    escape(Inf, con = dialect_impala()),
+    sql("CAST('inf' AS DOUBLE)")
+  )
 })

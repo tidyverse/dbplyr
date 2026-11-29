@@ -48,10 +48,9 @@ test_that("missing values become null", {
   expect_equal(escape(NA_character_, con = con), sql("NULL"))
 })
 
-test_that("-Inf and Inf are expanded and quoted", {
+test_that("-Inf and Inf error by default", {
   con <- dialect_ansi()
-  expect_equal(escape(Inf, con = con), sql("'Infinity'"))
-  expect_equal(escape(-Inf, con = con), sql("'-Infinity'"))
+  expect_snapshot(escape(Inf, con = con), error = TRUE)
 })
 
 test_that("can escape integer64 values", {
@@ -93,6 +92,12 @@ test_that("can escape strings", {
 
   expect_equal(escape("x", con = con), sql("'x'"))
   expect_equal(escape(DBI::SQL("x"), con = con), sql("x"))
+})
+
+test_that("simulated connections without a dialect use standard escaping", {
+  con <- simulate_dbi("FakeConnection")
+
+  expect_equal(escape("x", con = con), sql("'x'"))
 })
 
 # Date-time ---------------------------------------------------------------

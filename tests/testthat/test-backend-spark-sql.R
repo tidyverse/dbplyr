@@ -2,6 +2,11 @@ test_that("simulate_spark_sql() still works", {
   expect_translation(simulate_spark_sql(), x + 1, "`x` + 1.0")
 })
 
+test_that("string literals escape backslashes and quotes", {
+  expect_equal(escape("a\\b", con = dialect_spark_sql()), sql("'a\\\\b'"))
+  expect_equal(escape("a\\'b", con = dialect_spark_sql()), sql("'a\\\\\\'b'"))
+})
+
 test_that("custom clock functions translated correctly", {
   con <- dialect_spark_sql()
   expect_translation(con, add_years(x, 1), "ADD_MONTHS(`x`, 1.0 * 12)")
@@ -90,4 +95,11 @@ test_that("difftime is translated correctly", {
       con = con
     )
   )
+})
+
+test_that("can escape Inf", {
+  con <- dialect_spark_sql()
+
+  expect_equal(escape(Inf, con = con), sql("CAST('Infinity' AS DOUBLE)"))
+  expect_equal(escape(-Inf, con = con), sql("CAST('-Infinity' AS DOUBLE)"))
 })
