@@ -197,6 +197,7 @@
   [`sql_escape_date()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_datetime()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_string()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
+  [`sql_escape_infinity()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_raw()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_vector()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   : Escape/quote a value
@@ -258,6 +259,7 @@ Documentation for authors of new dbplyr backends
   [`sql_escape_date()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_datetime()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_string()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
+  [`sql_escape_infinity()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_escape_raw()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   [`sql_vector()`](https://dbplyr.tidyverse.org/dev/reference/escape.md)
   : Escape/quote a value
