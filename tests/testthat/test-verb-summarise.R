@@ -89,6 +89,19 @@ test_that("can't refer to freshly created variables", {
   })
 })
 
+test_that("can call a function with the same name as a freshly created variable (#1859)", {
+  lf <- lazy_frame(a = 1, b = 1)
+  out <- summarise(lf, sum = sum(a, na.rm = TRUE), sum_b = sum(b, na.rm = TRUE))
+  expect_equal(
+    sql_build(out)$select,
+    sql('SUM("a") AS "sum"', 'SUM("b") AS "sum_b"')
+  )
+  expect_error(
+    summarise(lf, sum = sum(a), bad = sum(sum)),
+    "cannot use a variable created in the same"
+  )
+})
+
 test_that("summarise(.groups=)", {
   df <- lazy_frame(x = 1, y = 2) |> group_by(x, y)
 

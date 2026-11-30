@@ -1,5 +1,6 @@
 # dbplyr (development version)
 
+* `summarise()` once again allows calling a function with the same name as a variable created earlier in the same `summarise()`, e.g. `summarise(sum = sum(x), sum2 = sum(x^2))` (#1859).
 * `sql_cast()` now generates SQL via the new `sql_cast_clause()` generic, so backends can customise cast syntax. The Postgres backend uses this to generate the more compact `::` operator, e.g. `("x")::INTEGER` (#1875).
 * The SAP HANA backend now creates temporary tables with `CREATE LOCAL TEMPORARY COLUMN TABLE`, so `copy_to()` and `compute()` now work (#1867).
 * String literals on Hive, Impala, MySQL/MariaDB, Redshift, Snowflake, and Spark SQL now use backslash escaping, so embedded quotes and backslashes are preserved (#1862).

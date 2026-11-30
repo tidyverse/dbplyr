@@ -97,6 +97,56 @@ test_that("fails with multi-classes", {
   expect_error(partial_eval(x, lf), "Unknown input type", fixed = TRUE)
 })
 
+# partial_eval_call ------------------------------------------------------------
+
+test_that("partial_eval_call() does not force lazy bindings for function names", {
+  lf <- lazy_frame(x = 1)
+
+  env <- new_environment(parent = base_env())
+  env_bind_lazy(env, sum = stop("forced!"))
+  expect_equal(partial_eval_call(expr(sum(x)), lf, env), expr(sum(x)))
+
+  # also works when the lazy binding is in an ancestor environment
+  child <- new_environment(parent = env)
+  expect_equal(partial_eval_call(expr(sum(x)), lf, child), expr(sum(x)))
+
+  # lazy binding is still forced when referenced as a variable argument
+  expect_error(partial_eval_call(expr(sum(sum)), lf, env), "forced!")
+})
+
+test_that("partial_eval_call() detects shiny reactives in function position", {
+  lf <- lazy_frame(x = 1)
+  reactive_foo <- structure(function() 1, class = "reactive")
+
+  parent <- new_environment(list(foo = reactive_foo), parent = base_env())
+  expect_error(
+    partial_eval_call(expr(foo()), lf, parent),
+    "Cannot translate a shiny reactive to SQL"
+  )
+
+  # skips lazy bindings and non-function objects in child environments
+  lazy_child <- new_environment(parent = parent)
+  env_bind_lazy(lazy_child, foo = stop("forced!"))
+  expect_error(
+    partial_eval_call(expr(foo()), lf, lazy_child),
+    "Cannot translate a shiny reactive to SQL"
+  )
+
+  val_child <- new_environment(list(foo = 1), parent = parent)
+  expect_error(
+    partial_eval_call(expr(foo()), lf, val_child),
+    "Cannot translate a shiny reactive to SQL"
+  )
+
+  # shadowed by a regular function in a child environment
+  fun_child <- new_environment(list(foo = function(x) x), parent = parent)
+  expect_equal(partial_eval_call(expr(foo(x)), lf, fun_child), expr(foo(x)))
+
+  # skips missing arguments without erroring
+  missing_env <- new_environment(list(sum = missing_arg()), parent = base_env())
+  expect_equal(partial_eval_call(expr(sum(x)), lf, missing_env), expr(sum(x)))
+})
+
 # replace_sym1 -----------------------------------------------------------------
 
 test_that("replace_sym1() replaces matching symbols", {
