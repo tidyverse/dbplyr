@@ -91,10 +91,9 @@ test_that("can't refer to freshly created variables", {
 
 test_that("can call a function with the same name as a freshly created variable (#1859)", {
   lf <- lazy_frame(a = 1, b = 1)
+  out <- summarise(lf, sum = sum(a, na.rm = TRUE), sum_b = sum(b, na.rm = TRUE))
   expect_equal(
-    summarise(lf, sum = sum(a, na.rm = TRUE), sum_b = sum(b, na.rm = TRUE)) |>
-      sql_build() |>
-      _$select,
+    sql_build(out)$select,
     sql('SUM("a") AS "sum"', 'SUM("b") AS "sum_b"')
   )
   expect_error(
