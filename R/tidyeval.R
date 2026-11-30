@@ -273,16 +273,7 @@ partial_eval_call <- function(call, data, env) {
     } else {
       # Check for shiny reactives before processing unknown function calls
       if (is_symbol(fun)) {
-        fun_name <- as_string(fun)
-        fun_env <- env
-        while (
-          !identical(fun_env, empty_env()) &&
-            env_has(fun_env, fun_name) &&
-            env_binding_are_lazy(fun_env, fun_name)
-        ) {
-          fun_env <- env_parent(fun_env)
-        }
-        obj <- env_get(fun_env, fun_name, default = NULL, inherit = TRUE)
+        obj <- env_get_fun(env, as_string(fun))
         if (inherits(obj, "reactive")) {
           error_embed("a shiny reactive", "foo()")
         }
@@ -292,6 +283,21 @@ partial_eval_call <- function(call, data, env) {
       call
     }
   }
+}
+
+# Look up a function binding without forcing lazy bindings (such as the error
+# promises created by `summarise_bind_error1()`).
+env_get_fun <- function(env, name) {
+  while (!identical(env, empty_env())) {
+    if (env_has(env, name) && !env_binding_are_lazy(env, name)) {
+      obj <- env_get(env, name)
+      if (!is_missing(obj) && is_function(obj)) {
+        return(obj)
+      }
+    }
+    env <- env_parent(env)
+  }
+  NULL
 }
 
 find_fun <- function(fun) {
