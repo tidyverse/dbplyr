@@ -2,6 +2,13 @@
 
 ## dbplyr (development version)
 
+- [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  once again allows calling a function with the same name as a variable
+  created earlier in the same
+  [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html),
+  e.g. `summarise(sum = sum(x), sum2 = sum(x^2))`
+  ([\#1859](https://github.com/tidyverse/dbplyr/issues/1859)).
+
 - [`sql_cast()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_scalar.md)
   now generates SQL via the new
   [`sql_cast_clause()`](https://dbplyr.tidyverse.org/dev/reference/db-sql.md)
