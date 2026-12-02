@@ -123,7 +123,7 @@ sql_render.lazy_query <- function(
 ) {
   qry <- sql_build(query, con = con, sql_options = sql_options)
 
-  if (sql_options$cte) {
+  if (sql_options$cte && !inherits(qry, "base_query")) {
     query_list <- flatten_query(
       qry,
       list(queries = list(), name = NULL),
