@@ -60,14 +60,10 @@ dbplyr_query_fields.sql_dialect_spark_sql <- function(con, sql, ...) {
   if (is_table_path(sql)) {
     # Databricks metric views require MEASURE() and reject SELECT *.
     query <- sql_glue2(con, "SHOW COLUMNS IN {.tbl sql}")
-    fields <- tryCatch(
-      db_get_query(con, query, "Can't query fields."),
+    tryCatch(
+      return(DBI::dbGetQuery(con, query)[[1]]),
       error = \(e) NULL
     )
-
-    if (!is.null(fields)) {
-      return(fields[[1]])
-    }
   }
 
   # Spark can query files directly even when SHOW COLUMNS fails.
