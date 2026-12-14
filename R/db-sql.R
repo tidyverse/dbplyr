@@ -791,7 +791,11 @@ dbplyr_explain <- function(con, sql, ...) {
 
 dbplyr_query_fields <- function(con, sql, ...) {
   check_2ed(con)
+  UseMethod("dbplyr_query_fields", sql_dialect(con))
+}
 
+#' @export
+dbplyr_query_fields.default <- function(con, sql, ...) {
   sql <- sql_query_fields(con, sql, ...)
   df <- db_get_query(con, sql, "Can't query fields.")
   names(df)

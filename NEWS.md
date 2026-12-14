@@ -2,6 +2,7 @@
 
 * The SAP HANA backend now creates temporary tables with `CREATE LOCAL TEMPORARY COLUMN TABLE`, so `copy_to()` and `compute()` now work (#1867).
 * String literals on Hive, Impala, MySQL/MariaDB, Redshift, Snowflake, and Spark SQL now use backslash escaping, so embedded quotes and backslashes are preserved (#1862).
+* Databricks metric views now work with `tbl()` without having to supply `vars` (@wklimowicz, #1897).
 * MySQL and MariaDB now translate lubridate period functions (e.g. `days()`, `months()`, `years()`) and duration functions (e.g. `ddays()`, `dhours()`) to `INTERVAL` expressions, and support `yday()`, `wday()`, `quarter()`, and `floor_date()` (@tejomaygadgil, #1863).
 * Redshift once again translates lubridate period functions (e.g. `days()`, `months()`, `years()`) with `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`, which Redshift doesn't support (#1869).
 * Teradata now supports `filter_out()` (@rplsmn, #1860).

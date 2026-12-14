@@ -34,3 +34,13 @@
       Error in `difftime()`:
       ! Argument `tz` isn't supported on this backend.
 
+# Spark SQL falls back to a zero-row query for file paths
+
+    Code
+      vars <- find_variables(con, I("`json`.`/tmp/data.json`"))
+    Output
+      <SQL> SHOW COLUMNS IN `json`.`/tmp/data.json`
+      <SQL> SELECT *
+      FROM `json`.`/tmp/data.json` AS `q01`
+      WHERE (0 = 1)
+
