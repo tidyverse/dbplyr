@@ -24,6 +24,10 @@
   with `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`, which
   Redshift doesn’t support
   ([\#1869](https://github.com/tidyverse/dbplyr/issues/1869)).
+- Teradata now supports
+  [`filter_out()`](https://dplyr.tidyverse.org/reference/filter.html)
+  ([@rplsmn](https://github.com/rplsmn),
+  [\#1860](https://github.com/tidyverse/dbplyr/issues/1860)).
 - [`c()`](https://rdrr.io/r/base/c.html) is now always evaluated locally
   during translation, so inline expressions like
   `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` now work as
