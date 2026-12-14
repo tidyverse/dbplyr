@@ -104,7 +104,7 @@ sql_escape_logical(con, c(TRUE, FALSE, NA))
 sql_escape_date(con, Sys.Date())
 #> <SQL> '2026-12-14'
 sql_escape_date(con, Sys.time())
-#> <SQL> '2026-12-14 19:23:40.640352'
+#> <SQL> '2026-12-14 20:32:17.987159'
 sql_escape_raw(con, charToRaw("hi"))
 #> <SQL> X'6869'
 ```

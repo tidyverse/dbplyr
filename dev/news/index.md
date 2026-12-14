@@ -11,6 +11,10 @@
   and Spark SQL now use backslash escaping, so embedded quotes and
   backslashes are preserved
   ([\#1862](https://github.com/tidyverse/dbplyr/issues/1862)).
+- Databricks metric views now work with
+  [`tbl()`](https://dplyr.tidyverse.org/reference/tbl.html) without
+  having to supply `vars` ([@wklimowicz](https://github.com/wklimowicz),
+  [\#1897](https://github.com/tidyverse/dbplyr/issues/1897)).
 - MySQL and MariaDB now translate lubridate period functions
   (e.g. `days()`,
   [`months()`](https://rdrr.io/r/base/weekday.POSIXt.html), `years()`)
