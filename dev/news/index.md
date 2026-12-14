@@ -2,6 +2,10 @@
 
 ## dbplyr (development version)
 
+- `sql_options(cte = TRUE)` now works when rendering or collecting a
+  bare table or SQL query
+  ([\#1891](https://github.com/tidyverse/dbplyr/issues/1891)).
+
 - [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
   once again allows calling a function with the same name as a variable
   created earlier in the same
