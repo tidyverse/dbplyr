@@ -99,7 +99,7 @@
       ! Can't modify database table "mtcars".
       i Using SQL: INSERT INTO `mtcars` (`x`) SELECT * FROM ( SELECT * FROM `dbplyr_{tmp}` ) AS `...y`
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
     Code
       (expect_error(rows_append(tbl(con, "mtcars"), tibble(x = 1), copy = TRUE,
       in_place = TRUE, returning = x)))
@@ -109,7 +109,7 @@
       ! Can't modify database table "mtcars".
       i Using SQL: INSERT INTO `mtcars` (`x`) SELECT * FROM ( SELECT * FROM `dbplyr_{tmp}` ) AS `...y` RETURNING `mtcars`.`x`
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
 
 # `sql_query_insert()` works
 

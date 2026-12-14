@@ -11,7 +11,7 @@
       ! Can't create index on table `tmp2`.
       i Using SQL: CREATE UNIQUE INDEX `tmp2_x` ON `tmp2` (`x`)
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
 
 # db_copy_to() can overwrite a table
 
@@ -25,5 +25,5 @@
       Caused by error in `dbplyr_write_table()`:
       ! Can't write table `tmp`.
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
 

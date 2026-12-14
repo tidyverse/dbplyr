@@ -168,8 +168,8 @@
       Error in `rows_insert()`:
       ! Can't modify database table "df_x".
       i Using SQL: INSERT INTO "df_x" ("a", "b", "c", "d") SELECT * FROM ( SELECT "a", "b", "c" + 1.0 AS "c", "d" FROM "df_y" ) AS "...y" ON CONFLICT ("a", "b") DO NOTHING RETURNING "df_x"."a", "df_x"."b", "df_x"."c", "df_x"."d"
-      Caused by error:
-      ! dummy DBI error
+      Caused by error in `dbSendQuery()`:
+      <DBI ERROR>
 
 # can upsert with returning
 
@@ -180,6 +180,6 @@
       Error in `rows_upsert()`:
       ! Can't modify database table "df_x".
       i Using SQL: INSERT INTO "df_x" ("a", "b", "c", "d") SELECT "a", "b", "c", "d" FROM ( SELECT "a", "b", "c" + 1.0 AS "c", "d" FROM "df_y" ) AS "...y" WHERE true ON CONFLICT ("a", "b") DO UPDATE SET "c" = "excluded"."c", "d" = "excluded"."d" RETURNING "df_x"."a", "df_x"."b", "df_x"."c", "df_x"."d"
-      Caused by error:
-      ! dummy DBI error
+      Caused by error in `dbSendQuery()`:
+      <DBI ERROR>
 

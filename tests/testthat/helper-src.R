@@ -105,7 +105,7 @@ snap_transform_dbi <- function(x) {
   x <- gsub("dbplyr_tmp_[a-zA-Z0-9]+", "dbplyr_{tmp}", x)
 
   # use the last line matching this in case of multiple chained errors
-  caused_by <- which(x == "Caused by error:")
+  caused_by <- which(grepl("Caused by error", x))
   if (length(caused_by) == 0) {
     return(x)
   }
@@ -114,5 +114,5 @@ snap_transform_dbi <- function(x) {
 
   n <- length(x)
   x <- x[-seq2(dbi_line_id + 1, n)]
-  c(x, "! dummy DBI error")
+  c(x, "<DBI ERROR>")
 }

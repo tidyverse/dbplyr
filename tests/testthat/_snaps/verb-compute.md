@@ -26,7 +26,7 @@
       ! Can't save query to table `main`.`db1`.
       i Using SQL: CREATE TABLE `main`.`db1` AS SELECT * FROM `db1`
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
 
 # compute(temporary = FALSE) without a name is deprecated
 
