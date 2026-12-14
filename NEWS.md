@@ -1,10 +1,8 @@
 # dbplyr (development version)
 
-* `tbl()` now discovers columns in Databricks metric views using `SHOW COLUMNS` without requiring `vars`.
-* `summarise()` once again allows calling a function with the same name as a variable created earlier in the same `summarise()`, e.g. `summarise(sum = sum(x), sum2 = sum(x^2))` (#1859).
-* `sql_cast()` now generates SQL via the new `sql_cast_clause()` generic, so backends can customise cast syntax. The Postgres backend uses this to generate the more compact `::` operator, e.g. `("x")::INTEGER` (#1875).
 * The SAP HANA backend now creates temporary tables with `CREATE LOCAL TEMPORARY COLUMN TABLE`, so `copy_to()` and `compute()` now work (#1867).
 * String literals on Hive, Impala, MySQL/MariaDB, Redshift, Snowflake, and Spark SQL now use backslash escaping, so embedded quotes and backslashes are preserved (#1862).
+* Databricks metric views now work with `tbl()` without having to supply `vars` (@wklimowicz, #1897).
 * MySQL and MariaDB now translate lubridate period functions (e.g. `days()`, `months()`, `years()`) and duration functions (e.g. `ddays()`, `dhours()`) to `INTERVAL` expressions, and support `yday()`, `wday()`, `quarter()`, and `floor_date()` (@tejomaygadgil, #1863).
 * Redshift once again translates lubridate period functions (e.g. `days()`, `months()`, `years()`) with `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`, which Redshift doesn't support (#1869).
 * `c()` is now always evaluated locally during translation, so inline expressions like `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` now work as expected (#1870).
