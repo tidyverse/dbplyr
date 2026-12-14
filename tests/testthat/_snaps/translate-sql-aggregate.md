@@ -10,42 +10,47 @@
     Output
       <SQL> AVG("x") OVER ()
 
-# warns informatively with unsupported function
+# sql_not_supported() reports unsupported functions
 
     Code
       sql_not_supported("cor")()
     Condition
       Error:
-      ! `cor()` is not available in this SQL variant.
-
-# agg and win contexts suggest workarounds
-
+      ! `cor()` isn't supported on this backend.
     Code
-      sql_not_supported("median", "agg", "SQL Server")(x)
+      sql_not_supported("cor", backend = "Access")()
     Condition
       Error:
-      ! Translation of `median()` in `summarise()` is not supported for SQL Server.
+      ! `cor()` isn't supported on Access.
+
+# aggregate and window contexts suggest workarounds
+
+    Code
+      sql_not_supported("median", "aggregate", "SQL Server")(x)
+    Condition
+      Error:
+      ! Translation of `median()` in `summarise()` isn't supported on SQL Server.
       i Use a combination of `distinct()` and `mutate()` for the same result:
         `mutate(<col> = median(x)) |> distinct(<col>)`
     Code
-      sql_not_supported("median", "agg")(x)
+      sql_not_supported("median", "aggregate")(x)
     Condition
       Error:
-      ! Translation of `median()` in `summarise()` is not supported on database backends.
+      ! Translation of `median()` in `summarise()` isn't supported on this backend.
       i Use a combination of `distinct()` and `mutate()` for the same result:
         `mutate(<col> = median(x)) |> distinct(<col>)`
     Code
-      sql_not_supported("median", "win", "Redshift")(x)
+      sql_not_supported("median", "window", "Redshift")(x)
     Condition
       Error:
-      ! Translation of `median()` in `mutate()` is not supported for Redshift.
+      ! Translation of `median()` in `mutate()` isn't supported on Redshift.
       i Use a combination of `summarise()` and `left_join()` instead:
         `df |> left_join(summarise(<col> = median(x)))`.
     Code
-      sql_not_supported("median", "win")(x)
+      sql_not_supported("median", "window")(x)
     Condition
       Error:
-      ! Translation of `median()` in `mutate()` is not supported on database backends.
+      ! Translation of `median()` in `mutate()` isn't supported on this backend.
       i Use a combination of `summarise()` and `left_join()` instead:
         `df |> left_join(summarise(<col> = median(x)))`.
 

@@ -4,7 +4,7 @@
       translate_sql(100L %/% 3L, con = con)
     Condition
       Error in `100L %/% 3L`:
-      ! `%/%()` is not available in this SQL variant.
+      ! `%/%()` isn't supported on this backend.
 
 # can translate subsetting
 
@@ -113,7 +113,7 @@
       translate_sql(str_ilike(x, "abc"), con = con)
     Condition
       Error in `str_ilike()`:
-      ! `str_ilike()` is not available in this SQL variant.
+      ! `str_ilike()` isn't supported on this backend.
 
 # default raw escapes translated correctly
 

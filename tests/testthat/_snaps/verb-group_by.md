@@ -4,7 +4,7 @@
       group_by(lazy_frame(x = 1:3, y = 1:3), y, .drop = FALSE)
     Condition
       Error in `group_by()`:
-      ! `.drop = FALSE` isn't supported on database backends.
+      ! `.drop = FALSE` isn't supported on this backend.
       i It must be TRUE instead.
 
 # informative errors for missing variables

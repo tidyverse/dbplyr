@@ -69,7 +69,7 @@
       filter(lf, x == 1, .preserve = TRUE)
     Condition
       Error in `filter()`:
-      ! `.preserve = TRUE` isn't supported on database backends.
+      ! `.preserve = TRUE` isn't supported on this backend.
       i It must be FALSE instead.
 
 # catches `.by` with grouped-df
@@ -224,6 +224,6 @@
       filter_out(lf, x == 1, .preserve = TRUE)
     Condition
       Error in `filter_out()`:
-      ! `.preserve = TRUE` isn't supported on database backends.
+      ! `.preserve = TRUE` isn't supported on this backend.
       i It must be FALSE instead.
 

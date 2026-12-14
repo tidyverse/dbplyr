@@ -4,7 +4,7 @@
       reframe(lazy_frame(x = 1))
     Condition
       Error in `reframe()`:
-      ! `reframe()` is not supported on database backends.
+      ! `reframe()` isn't supported on this backend.
 
 # can performed grouped summarise with no inputs
 

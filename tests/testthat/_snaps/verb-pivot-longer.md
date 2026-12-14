@@ -164,7 +164,7 @@
       tidyr::pivot_longer(lazy_frame(x = 1:2, y = 3:4), x:y, values_ptypes = character())
     Condition
       Error in `tidyr::pivot_longer()`:
-      ! Argument `values_ptypes` isn't supported on database backends.
+      ! Argument `values_ptypes` isn't supported on this backend.
 
 # cols_vary is not supported
 
@@ -172,5 +172,5 @@
       tidyr::pivot_longer(lazy_frame(x = 1:2, y = 3:4), x:y, cols_vary = "fastest")
     Condition
       Error in `tidyr::pivot_longer()`:
-      ! Argument `cols_vary` isn't supported on database backends.
+      ! Argument `cols_vary` isn't supported on this backend.
 

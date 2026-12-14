@@ -3,7 +3,7 @@
 \name{backend_errors}
 \alias{backend_errors}
 \alias{check_unsupported_arg}
-\alias{check_dots_unsupported}
+\alias{check_unsupported_dots}
 \alias{stop_unsupported_verb}
 \title{Signal that a feature is not supported}
 \usage{
@@ -17,9 +17,9 @@ check_unsupported_arg(
   call = caller_env()
 )
 
-check_dots_unsupported(..., call = caller_env())
+check_unsupported_dots(..., backend = NULL, call = caller_env())
 
-stop_unsupported_verb(f, ..., with = NULL, call = caller_env())
+stop_unsupported_verb(f, ..., with = NULL, backend = NULL, call = caller_env())
 }
 \arguments{
 \item{x}{An argument supplied by the user.}
@@ -29,9 +29,7 @@ is not supported at all.}
 
 \item{allow_null}{Is \code{NULL} an allowed value for \code{x}?}
 
-\item{...}{For \code{check_dots_unsupported()}, pass \code{...} from the translation
-to check that it's empty. For other helpers, reserved for future expansion;
-must be empty.}
+\item{...}{Reserved for future expansion; must be empty.}
 
 \item{backend}{The name of the backend, used in the error message.}
 
@@ -53,8 +51,8 @@ dplyr verbs and when writing SQL translations for a new backend.
 \itemize{
 \item \code{check_unsupported_arg()} errors if an argument has a value that can't
 be translated to SQL.
-\item \code{check_dots_unsupported()} errors if the user supplies additional arguments
-through \code{...} that the SQL translation doesn't support.
+\item \code{check_unsupported_dots()} errors if the caller's \code{...} contains any
+arguments. Call it inside the translation without forwarding \code{...}.
 \item \code{stop_unsupported_verb()} errors that a dplyr verb is not supported on
 database backends, optionally suggesting an alternative verb.
 }

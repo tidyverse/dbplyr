@@ -102,7 +102,7 @@ sql_translation.sql_dialect_redshift <- function(con) {
       str_sub = sql_str_sub("SUBSTRING", "LEN"),
 
       # https://docs.aws.amazon.com/redshift/latest/dg/REGEXP_REPLACE.html
-      str_replace = sql_not_supported("str_replace"),
+      str_replace = sql_not_supported("str_replace", backend = "Redshift"),
       str_replace_all = function(string, pattern, replacement) {
         sql_glue("REGEXP_REPLACE({string}, {pattern}, {replacement})")
       },
@@ -165,8 +165,8 @@ sql_translation.sql_dialect_redshift <- function(con) {
     ),
     sql_translator(
       .parent = postgres$window,
-      median = sql_not_supported("median", "win", "Redshift"),
-      quantile = sql_not_supported("quantile", "win", "Redshift"),
+      median = sql_not_supported("median", "window", "Redshift"),
+      quantile = sql_not_supported("quantile", "window", "Redshift"),
       # https://docs.aws.amazon.com/redshift/latest/dg/r_WF_LAG.html
       lag = function(x, n = 1L, order_by = NULL) {
         n <- as.integer(n)

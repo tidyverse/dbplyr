@@ -180,6 +180,6 @@
     Output
       <error/dbplyr_error_unsupported_arg>
       Error in `tidyr::pivot_wider()`:
-      ! `id_expand = TRUE` isn't supported on database backends.
+      ! `id_expand = TRUE` isn't supported on this backend.
       i It must be FALSE instead.
 

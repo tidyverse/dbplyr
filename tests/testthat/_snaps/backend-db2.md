@@ -43,7 +43,7 @@
       translate_sql(quarter(x, fiscal_start = 2), con = con)
     Condition
       Error in `quarter()`:
-      ! `fiscal_start = 2` isn't supported in DB2 translation.
+      ! `fiscal_start = 2` isn't supported on DB2.
       i It must be 1 instead.
 
 # difftime is translated correctly
@@ -52,7 +52,7 @@
       translate_sql(difftime(start_date, end_date, units = "auto"), con = con)
     Condition
       Error in `difftime()`:
-      ! `units = "auto"` isn't supported on database backends.
+      ! `units = "auto"` isn't supported on this backend.
       i It must be "days" instead.
 
 # sql_table_analyze uses RUNSTATS

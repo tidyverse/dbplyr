@@ -324,8 +324,8 @@ mssql_scalar_base <- function() {
       sql_glue("CASE WHEN ({i}) THEN ({x}) END")
     },
 
-    bitwShiftL = sql_not_supported("bitwShiftL"),
-    bitwShiftR = sql_not_supported("bitwShiftR"),
+    bitwShiftL = sql_not_supported("bitwShiftL", backend = "SQL Server"),
+    bitwShiftR = sql_not_supported("bitwShiftR", backend = "SQL Server"),
 
     `if` = function(condition, true, false = NULL, missing = NULL) {
       mssql_sql_if(
@@ -429,7 +429,7 @@ mssql_scalar_base <- function() {
       )
     },
     # no built in function: https://stackoverflow.com/questions/230138
-    str_to_title = sql_not_supported("str_to_title"),
+    str_to_title = sql_not_supported("str_to_title", backend = "SQL Server"),
     # https://docs.microsoft.com/en-us/sql/t-sql/functions/substring-transact-sql?view=sql-server-ver15
     str_sub = sql_str_sub("SUBSTRING", "LEN", optional_length = FALSE),
 
@@ -638,8 +638,8 @@ sql_translation.sql_dialect_mssql <- function(con) {
         sql_glue("STRING_AGG({x}, {collapse})")
       },
 
-      median = sql_not_supported("median", "agg", "SQL Server"),
-      quantile = sql_not_supported("quantile", "agg", "SQL Server"),
+      median = sql_not_supported("median", "aggregate", "SQL Server"),
+      quantile = sql_not_supported("quantile", "aggregate", "SQL Server"),
       all = mssql_bit_int_bit(sql_aggregate("MIN")),
       any = mssql_bit_int_bit(sql_aggregate("MAX"))
     ),
@@ -692,7 +692,7 @@ sql_translation.sql_dialect_mssql <- function(con) {
       row_number = win_rank("ROW_NUMBER", empty_order = TRUE),
 
       n_distinct = function(x, ..., na.rm = FALSE) {
-        check_dots_unsupported(...)
+        check_unsupported_dots(backend = "SQL Server")
         sql_check_na_rm(na.rm)
         cli_abort(
           "No translation available in `mutate()`/`filter()` for SQL server."

@@ -168,13 +168,13 @@ sql_translation.sql_dialect_access <- function(con) {
       .parent = base_agg,
       sd = sql_aggregate("STDEV"),
       var = sql_aggregate("VAR"),
-      cor = sql_not_supported("cor"),
-      cov = sql_not_supported("cov"),
+      cor = sql_not_supported("cor", backend = "Access"),
+      cov = sql_not_supported("cov", backend = "Access"),
 
       # Count(Distinct *) does not work in Access
       # This would work but we don't know the table name when translating:
       # SELECT Count(*) FROM (SELECT DISTINCT * FROM table_name) AS T
-      n_distinct = sql_not_supported("n_distinct"),
+      n_distinct = sql_not_supported("n_distinct", backend = "Access"),
     ),
 
     # Window functions not supported in Access

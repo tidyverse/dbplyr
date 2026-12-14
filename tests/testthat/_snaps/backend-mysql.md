@@ -4,7 +4,7 @@
       translate_sql(quarter(x, fiscal_start = 2), con = con)
     Condition
       Error in `quarter()`:
-      ! `fiscal_start = 2` isn't supported in MySQL/MariaDB translation.
+      ! `fiscal_start = 2` isn't supported on MySQL/MariaDB.
       i It must be 1 instead.
 
 # generates custom sql
@@ -104,7 +104,7 @@
 
 ---
 
-    Argument `returning_cols` isn't supported in MariaDB translation.
+    Argument `returning_cols` isn't supported on MariaDB.
 
 # can explain
 

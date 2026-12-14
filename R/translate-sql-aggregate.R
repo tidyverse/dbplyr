@@ -19,7 +19,8 @@
 #' * `sql_check_na_rm()` is a helper that you can use in aggregate functions
 #'   to direct the user towards setting `na.rm = TRUE`.
 #'
-#' @param f The name of the SQL function as a string.
+#' @param f The name of the SQL function as a string. For `sql_not_supported()`,
+#'   the name of the unsupported R function.
 #' @param f_r The name of the R function being translated as a string.
 #' @family SQL translation helpers
 #' @name sql_translation_agg
@@ -89,43 +90,37 @@ sql_check_na_rm <- function(na.rm) {
 
 #' @rdname sql_translation_agg
 #' @param context The translation context in which the function is not
-#'   supported: `"scalar"`, `"agg"` (used in `summarise()`), or `"win"` (used
-#'   in `mutate()` as a window function). The `"agg"` and `"win"` contexts
-#'   produce an error message that suggests a workaround.
-#' @param backend The name of the backend, used in the error message for the
-#'   `"agg"` and `"win"` contexts.
+#'   supported, matching [sql_variant()]: `"scalar"`, `"aggregate"` (used in
+#'   `summarise()`), or `"window"` (used in `mutate()` as a window function).
+#'   The `"aggregate"` and `"window"` contexts suggest a workaround.
+#' @param backend The name of the backend, used in the error message.
 #' @export
 sql_not_supported <- function(
   f,
-  context = c("scalar", "agg", "win"),
+  context = c("scalar", "aggregate", "window"),
   backend = NULL
 ) {
   check_string(f)
   context <- arg_match(context)
+  backend <- backend %||% "this backend"
 
   if (context == "scalar") {
     return(function(...) {
       cli_abort(
-        "{.fun {f}} is not available in this SQL variant.",
+        "{.fun {f}} isn't supported on {backend}.",
         class = "dbplyr_error_unsupported_fn"
       )
     })
   }
 
-  verb <- if (context == "agg") "summarise" else "mutate"
-  msg <- "Translation of {.fun {f}} in {.fun {verb}} is not supported"
-
-  if (is.null(backend)) {
-    msg <- paste0(msg, " on database backends.")
-  } else {
-    msg <- paste0(msg, " for {backend}.")
-  }
+  verb <- if (context == "aggregate") "summarise" else "mutate"
+  msg <- "Translation of {.fun {f}} in {.fun {verb}} isn't supported on {backend}."
 
   function(...) {
     dots <- enexprs(...)
     f_call_str <- as_label(call2(f, !!!dots))
 
-    if (context == "agg") {
+    if (context == "aggregate") {
       hint <- c(
         i = "Use a combination of {.fun distinct} and {.fun mutate} for the same result:",
         " " = "{.code mutate(<col> = {f_call_str}) |> distinct(<col>)}"

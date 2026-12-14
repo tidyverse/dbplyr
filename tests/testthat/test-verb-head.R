@@ -52,5 +52,5 @@ test_that("n must be valid", {
 
 test_that("tail not supported", {
   lf <- lazy_frame(x = 1)
-  expect_error(tail(lf), "not supported")
+  expect_error(tail(lf), class = "dbplyr_error_unsupported_verb")
 })

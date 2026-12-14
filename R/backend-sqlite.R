@@ -164,14 +164,14 @@ sql_translation.sql_dialect_sqlite <- function(con) {
       .parent = base_agg,
       sd = sql_aggregate("STDEV", "sd"),
       median = sql_aggregate("MEDIAN"),
-      quantile = sql_not_supported("quantile"),
+      quantile = sql_not_supported("quantile", backend = "SQLite"),
     ),
     if (sqlite_version() >= "3.25") {
       sql_translator(
         .parent = base_win,
         sd = win_aggregate("STDEV"),
         median = win_absent("median"),
-        quantile = sql_not_supported("quantile"),
+        quantile = sql_not_supported("quantile", backend = "SQLite"),
       )
     } else {
       base_no_win # nocov

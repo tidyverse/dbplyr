@@ -17,10 +17,15 @@ sql_aggregate_n(f, f_r = f)
 
 sql_check_na_rm(na.rm)
 
-sql_not_supported(f, context = c("scalar", "agg", "win"), backend = NULL)
+sql_not_supported(
+  f,
+  context = c("scalar", "aggregate", "window"),
+  backend = NULL
+)
 }
 \arguments{
-\item{f}{The name of the SQL function as a string.}
+\item{f}{The name of the SQL function as a string. For \code{sql_not_supported()},
+the name of the unsupported R function.}
 
 \item{f_r}{The name of the R function being translated as a string.}
 
@@ -29,12 +34,11 @@ In SQL, missing values are always removed in aggregate functions, so this
 function will warn if \code{na.rm} is not \code{TRUE}.}
 
 \item{context}{The translation context in which the function is not
-supported: \code{"scalar"}, \code{"agg"} (used in \code{summarise()}), or \code{"win"} (used
-in \code{mutate()} as a window function). The \code{"agg"} and \code{"win"} contexts
-produce an error message that suggests a workaround.}
+supported, matching \code{\link[=sql_variant]{sql_variant()}}: \code{"scalar"}, \code{"aggregate"} (used in
+\code{summarise()}), or \code{"window"} (used in \code{mutate()} as a window function).
+The \code{"aggregate"} and \code{"window"} contexts suggest a workaround.}
 
-\item{backend}{The name of the backend, used in the error message for the
-\code{"agg"} and \code{"win"} contexts.}
+\item{backend}{The name of the backend, used in the error message.}
 }
 \description{
 These functions help you create custom aggregate SQL translations when
