@@ -28,6 +28,13 @@
   during translation, so inline expressions like
   `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` now work as
   expected ([\#1870](https://github.com/tidyverse/dbplyr/issues/1870)).
+- [`check_unsupported_arg()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md),
+  [`check_unsupported_dots()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md),
+  and
+  [`stop_unsupported_verb()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  are now exported so backend authors can signal unsupported arguments
+  and verbs with consistent error messages
+  ([\#1865](https://github.com/tidyverse/dbplyr/issues/1865)).
 - [`n_distinct()`](https://dplyr.tidyverse.org/reference/n_distinct.html)
   now errors if passed multiple columns, rather than silently treating
   the second argument as `na.rm`
@@ -59,6 +66,11 @@
   for real database connections, so backends whose drivers customize
   string quoting (e.g. BigQuery) once again generate valid string
   literals ([\#1862](https://github.com/tidyverse/dbplyr/issues/1862)).
+- [`sql_not_supported()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_agg.md)
+  gains a `backend` argument to name the backend in error messages and a
+  `context` argument to suggest workarounds for unsupported aggregate
+  and window functions
+  ([\#1865](https://github.com/tidyverse/dbplyr/issues/1865)).
 - `sql_options(cte = TRUE)` now works when rendering or collecting a
   bare table or SQL query
   ([\#1891](https://github.com/tidyverse/dbplyr/issues/1891)).

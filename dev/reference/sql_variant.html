@@ -166,9 +166,9 @@ semantics:</p><ul><li><p><code>base_scalar</code> - scalar functions and operato
 <span class="r-in"><span><span class="op">}</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="translate_sql.html">translate_sql</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">y</span><span class="op">)</span>, con <span class="op">=</span> <span class="va">con</span>, window <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in cor(x, y):</span> `cor()` is not available in this SQL variant.</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in cor(x, y):</span> `cor()` isn't supported on this backend.</span>
 <span class="r-in"><span><span class="fu"><a href="translate_sql.html">translate_sql</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html" class="external-link">sd</a></span><span class="op">(</span><span class="va">income</span> <span class="op">/</span> <span class="va">years</span>, na.rm <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, con <span class="op">=</span> <span class="va">con</span>, window <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in sd(income/years, na.rm = TRUE):</span> `sd()` is not available in this SQL variant.</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in sd(income/years, na.rm = TRUE):</span> `sd()` isn't supported on this backend.</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

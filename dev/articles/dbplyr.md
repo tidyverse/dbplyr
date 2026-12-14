@@ -342,7 +342,7 @@ nrow(tailnum_delay_db)
 
 tail(tailnum_delay_db)
 #> Error in `tail()`:
-#> ! `tail()` is not supported on database backends.
+#> ! `tail()` isn't supported on this backend.
 ```
 
 You can also ask the database how it plans to execute the query with

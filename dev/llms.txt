@@ -283,6 +283,10 @@ contributing to this project, you agree to abide by its terms.
 - [`dialect_teradata()`](https://dbplyr.tidyverse.org/dev/reference/backend-teradata.md)
   [`simulate_teradata()`](https://dbplyr.tidyverse.org/dev/reference/backend-teradata.md)
   : Teradata backend
+- [`check_unsupported_arg()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  [`check_unsupported_dots()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  [`stop_unsupported_verb()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  : Signal that a feature is not supported
 - [`with_dialect()`](https://dbplyr.tidyverse.org/dev/reference/with_dialect.md)
   : Override the SQL dialect for a connection
 
@@ -397,6 +401,10 @@ Documentation for authors of new dbplyr backends
   [`sql_query_upsert()`](https://dbplyr.tidyverse.org/dev/reference/sql_query_insert.md)
   [`sql_query_delete()`](https://dbplyr.tidyverse.org/dev/reference/sql_query_insert.md)
   : Generate SQL for Insert, Update, Upsert, and Delete
+- [`check_unsupported_arg()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  [`check_unsupported_dots()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  [`stop_unsupported_verb()`](https://dbplyr.tidyverse.org/dev/reference/backend_errors.md)
+  : Signal that a feature is not supported
 - [`sql_infix()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_scalar.md)
   [`sql_prefix()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_scalar.md)
   [`sql_cast()`](https://dbplyr.tidyverse.org/dev/reference/sql_translation_scalar.md)

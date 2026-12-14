@@ -67,6 +67,8 @@
 <li>
 <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code> is now always evaluated locally during translation, so inline expressions like <code>filter(x %in% c(as.character(1:4), LETTERS[1:4]))</code> now work as expected (<a href="https://github.com/tidyverse/dbplyr/issues/1870" class="external-link">#1870</a>).</li>
 <li>
+<code><a href="../reference/backend_errors.html">check_unsupported_arg()</a></code>, <code><a href="../reference/backend_errors.html">check_unsupported_dots()</a></code>, and <code><a href="../reference/backend_errors.html">stop_unsupported_verb()</a></code> are now exported so backend authors can signal unsupported arguments and verbs with consistent error messages (<a href="https://github.com/tidyverse/dbplyr/issues/1865" class="external-link">#1865</a>).</li>
+<li>
 <code><a href="https://dplyr.tidyverse.org/reference/n_distinct.html" class="external-link">n_distinct()</a></code> now errors if passed multiple columns, rather than silently treating the second argument as <code>na.rm</code> (<a href="https://github.com/tidyverse/dbplyr/issues/1879" class="external-link">#1879</a>).</li>
 <li>
 <code><a href="../reference/sql_translation_scalar.html">sql_cast()</a></code> now generates SQL via the new <code><a href="../reference/db-sql.html">sql_cast_clause()</a></code> generic, so backends can customise cast syntax. The Postgres backend uses this to generate the more compact <code>::</code> operator, e.g. <code>("x")::INTEGER</code> (<a href="https://github.com/tidyverse/dbplyr/issues/1875" class="external-link">#1875</a>).</li>
@@ -76,6 +78,8 @@
 <code><a href="../reference/escape.html">sql_escape_infinity()</a></code> is a new generic that controls how <code>Inf</code> and <code>-Inf</code> are translated to SQL. The default errors, since most backends don’t support the previous translation (<code>'Infinity'</code>), and methods now provide correct translations for DuckDB, Impala, Oracle, PostgreSQL, Redshift, Snowflake, Spark SQL, and SQLite. MySQL, MariaDB, and SQL Server give informative errors as they don’t support infinite values (<a href="https://github.com/tidyverse/dbplyr/issues/1598" class="external-link">#1598</a>, <a href="https://github.com/tidyverse/dbplyr/issues/1838" class="external-link">#1838</a>, <a href="https://github.com/tidyverse/dbplyr/issues/1878" class="external-link">#1878</a>).</li>
 <li>
 <code><a href="../reference/escape.html">sql_escape_string()</a></code> now delegates to <code><a href="https://dbi.r-dbi.org/reference/dbQuoteString.html" class="external-link">DBI::dbQuoteString()</a></code> for real database connections, so backends whose drivers customize string quoting (e.g. BigQuery) once again generate valid string literals (<a href="https://github.com/tidyverse/dbplyr/issues/1862" class="external-link">#1862</a>).</li>
+<li>
+<code><a href="../reference/sql_translation_agg.html">sql_not_supported()</a></code> gains a <code>backend</code> argument to name the backend in error messages and a <code>context</code> argument to suggest workarounds for unsupported aggregate and window functions (<a href="https://github.com/tidyverse/dbplyr/issues/1865" class="external-link">#1865</a>).</li>
 <li>
 <code>sql_options(cte = TRUE)</code> now works when rendering or collecting a bare table or SQL query (<a href="https://github.com/tidyverse/dbplyr/issues/1891" class="external-link">#1891</a>).</li>
 <li>

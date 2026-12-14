@@ -97,7 +97,7 @@ sql_translation.sql_dialect_test <- function(x) {
 }
 
 translate_sql(cor(x, y), con = con, window = FALSE)
-#> Error in cor(x, y): `cor()` is not available in this SQL variant.
+#> Error in cor(x, y): `cor()` isn't supported on this backend.
 translate_sql(sd(income / years, na.rm = TRUE), con = con, window = FALSE)
-#> Error in sd(income/years, na.rm = TRUE): `sd()` is not available in this SQL variant.
+#> Error in sd(income/years, na.rm = TRUE): `sd()` isn't supported on this backend.
 ```
