@@ -1,7 +1,7 @@
 # Cache and retrieve an `src_sqlite` of the Lahman baseball database.
 
 This creates an interesting database using data from the Lahman baseball
-data source, provided by [Sean Lahman](http://seanlahman.com), and made
+data source, provided by [Sean Lahman](https://seanlahman.com), and made
 easily available in R through the Lahman package by Michael Friendly,
 Dennis Murphy and Martin Monkman. See the documentation for that package
 for documentation of the individual tables.
@@ -80,7 +80,7 @@ if (has_lahman("sqlite")) {
 #> Creating table: TeamsFranchises
 #> Creating table: TeamsHalf
 #> # A query:  ?? x 22
-#> # Database: sqlite 3.54.1 [/tmp/RtmpQWpXGJ/lahman.sqlite]
+#> # Database: sqlite 3.54.1 [/tmp/RtmpqdzDPK/lahman.sqlite]
 #>    playerID  yearID stint teamID lgID      G    AB     R     H   X2B
 #>    <chr>      <int> <int> <chr>  <chr> <int> <int> <int> <int> <int>
 #>  1 aardsda01   2004     1 SFN    NL       11     0     0     0     0
