@@ -1,9 +1,10 @@
 # Revdeps
 
-## New problems (2)
+## Failed to check (3)
 
-|package     |version |error  |warning |note |
-|:-----------|:-------|:------|:-------|:----|
-|[RClickhouse](problems.md#rclickhouse)|0.6.10  |__+1__ |        |     |
-|[RPresto](problems.md#rpresto)|1.4.8   |__+1__ |        |     |
+|package     |version |error |warning |note |
+|:-----------|:-------|:-----|:-------|:----|
+|orbital     |?       |      |        |     |
+|seqout      |?       |      |        |     |
+|tidypredict |?       |      |        |     |
 

@@ -4,9 +4,4 @@
 
 ## revdepcheck results
 
-We checked 136 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
-
- * We saw 2 new problems: RClickhouse and RPresto
- * We failed to check 0 packages
-
-I submitted patches to both packages on Feb 17 (https://github.com/tidyverse/dbplyr/issues/1790).
+We checked 162 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package. We saw 0 new problems, but failed to check 3 packages: orbital, seqout, and tidypredict. 
