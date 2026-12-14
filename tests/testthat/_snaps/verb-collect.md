@@ -7,5 +7,5 @@
       Error in `collect()`:
       ! Failed to collect lazy table.
       Caused by error:
-      ! dummy DBI error
+      <DBI ERROR>
 
