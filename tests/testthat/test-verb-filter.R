@@ -431,7 +431,6 @@ test_that("filter_out uses backend-aware IS DISTINCT FROM TRUE", {
     filter_out_backend(simulate_postgres())
     filter_out_backend(simulate_sqlite())
     filter_out_backend(simulate_dbi())
-    filter_out_backend(simulate_teradata())
   })
 })
 

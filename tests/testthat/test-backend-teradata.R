@@ -134,6 +134,11 @@ test_that("generates custom sql", {
 
 # verb translation --------------------------------------------------------
 
+test_that("filter_out() avoids boolean values (#1860)", {
+  lf <- lazy_frame(x = 1, y = 2, con = dialect_teradata())
+  expect_snapshot(lf |> filter_out(x == 1, y == 3))
+})
+
 test_that("head translated to TOP", {
   mf <- lazy_frame(x = 1, con = dialect_teradata())
   expect_snapshot(mf |> head() |> sql_render())

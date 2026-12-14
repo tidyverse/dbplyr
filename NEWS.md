@@ -4,6 +4,7 @@
 * String literals on Hive, Impala, MySQL/MariaDB, Redshift, Snowflake, and Spark SQL now use backslash escaping, so embedded quotes and backslashes are preserved (#1862).
 * MySQL and MariaDB now translate lubridate period functions (e.g. `days()`, `months()`, `years()`) and duration functions (e.g. `ddays()`, `dhours()`) to `INTERVAL` expressions, and support `yday()`, `wday()`, `quarter()`, and `floor_date()` (@tejomaygadgil, #1863).
 * Redshift once again translates lubridate period functions (e.g. `days()`, `months()`, `years()`) with `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`, which Redshift doesn't support (#1869).
+* Teradata now supports `filter_out()` (@rplsmn, #1860).
 * `c()` is now always evaluated locally during translation, so inline expressions like `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` now work as expected (#1870).
 * `n_distinct()` now errors if passed multiple columns, rather than silently treating the second argument as `na.rm` (#1879).
 * `sql_cast()` now generates SQL via the new `sql_cast_clause()` generic, so backends can customise cast syntax. The Postgres backend uses this to generate the more compact `::` operator, e.g. `("x")::INTEGER` (#1875).
@@ -14,8 +15,6 @@
 * `sql_quote()` gains a `backslash` argument for escaping quotes and backslashes in SQL literals (#1862).
 * New `sql_table_create()` generic for backends that need custom `CREATE TABLE` syntax (#1867).
 * `summarise()` once again allows calling a function with the same name as a variable created earlier in the same `summarise()`, e.g. `summarise(sum = sum(x), sum2 = sum(x^2))` (#1859).
-
-* `filter_out()` now works with Teradata, which lacks a boolean type: `sql_translation()` for the Teradata backend gains an `is_distinct_from()` translation that avoids treating a predicate as a value (#1860).
 
 # dbplyr 2.6.0
 
