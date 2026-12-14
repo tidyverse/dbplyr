@@ -4,7 +4,7 @@
       slice(lf)
     Condition
       Error in `slice()`:
-      ! `slice()` is not supported on database backends.
+      ! `slice()` isn't supported on this backend.
 
 ---
 
@@ -12,7 +12,7 @@
       slice_head(lf)
     Condition
       Error in `slice_head()`:
-      ! `slice_head()` is not supported on database backends.
+      ! `slice_head()` isn't supported on this backend.
       i Please use `slice_min()` instead.
 
 ---
@@ -21,7 +21,7 @@
       slice_tail(lf)
     Condition
       Error in `slice_tail()`:
-      ! `slice_tail()` is not supported on database backends.
+      ! `slice_tail()` isn't supported on this backend.
       i Please use `slice_max()` instead.
 
 # min, max, and sample generate useful sql
@@ -91,7 +91,7 @@
       slice_min(db, id, n = 1, na_rm = FALSE)
     Condition
       Error in `slice_min()`:
-      ! `na_rm = FALSE` isn't supported on database backends.
+      ! `na_rm = FALSE` isn't supported on this backend.
       i It must be TRUE instead.
 
 # slice_max orders in opposite order
@@ -108,7 +108,7 @@
       slice_max(db, id, n = 1, na_rm = FALSE)
     Condition
       Error in `slice_max()`:
-      ! `na_rm = FALSE` isn't supported on database backends.
+      ! `na_rm = FALSE` isn't supported on this backend.
       i It must be TRUE instead.
 
 # slice_* can use data masking pronouns

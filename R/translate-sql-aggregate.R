@@ -14,11 +14,13 @@
 #'   functions with any number of arguments and an optional `na.rm` parameter
 #'   (e.g., `LEAST()`, `GREATEST()`).
 #' * `sql_not_supported()` creates a function that throws an informative error
-#'   when a function is not supported in SQL.
+#'   when a function is not supported in SQL, either in general or in a
+#'   specific translation context (`summarise()` or `mutate()`).
 #' * `sql_check_na_rm()` is a helper that you can use in aggregate functions
 #'   to direct the user towards setting `na.rm = TRUE`.
 #'
-#' @param f The name of the SQL function as a string.
+#' @param f The name of the SQL function as a string. For `sql_not_supported()`,
+#'   the name of the unsupported R function.
 #' @param f_r The name of the R function being translated as a string.
 #' @family SQL translation helpers
 #' @name sql_translation_agg
@@ -87,61 +89,50 @@ sql_check_na_rm <- function(na.rm) {
 }
 
 #' @rdname sql_translation_agg
+#' @param context The translation context in which the function is not
+#'   supported, matching [sql_variant()]: `"scalar"`, `"aggregate"` (used in
+#'   `summarise()`), or `"window"` (used in `mutate()` as a window function).
+#'   The `"aggregate"` and `"window"` contexts suggest a workaround.
+#' @param backend The name of the backend, used in the error message.
 #' @export
-sql_not_supported <- function(f) {
+sql_not_supported <- function(
+  f,
+  context = c("scalar", "aggregate", "window"),
+  backend = NULL
+) {
   check_string(f)
+  context <- arg_match(context)
+  backend <- backend %||% "this backend"
 
-  function(...) {
-    cli_abort(
-      "{.fun {f}} is not available in this SQL variant.",
-      class = "dbplyr_error_unsupported_fn"
-    )
-  }
-}
-
-sql_agg_not_supported <- function(f, backend) {
-  check_string(f)
-
-  msg <- "Translation of {.fun {f}} in {.fun summarise} is not supported"
-
-  if (is.null(backend)) {
-    msg <- paste0(msg, " on database backends.")
-  } else {
-    msg <- paste0(msg, " for {backend}.")
+  if (context == "scalar") {
+    return(function(...) {
+      cli_abort(
+        "{.fun {f}} isn't supported on {backend}.",
+        class = "dbplyr_error_unsupported_fn"
+      )
+    })
   }
 
-  function(...) {
-    dots <- enexprs(...)
-    f_call_str <- as_label(call2(f, !!!dots))
-    msg <- c(
-      msg,
-      i = "Use a combination of {.fun distinct} and {.fun mutate} for the same result:",
-      " " = "{.code mutate(<col> = {f_call_str}) |> distinct(<col>)}"
-    )
-    cli_abort(msg)
-  }
-}
-
-sql_win_not_supported <- function(f, backend) {
-  check_string(f)
-
-  msg <- "Translation of {.fun {f}} in {.fun mutate} is not supported"
-
-  if (is.null(backend)) {
-    msg <- paste0(msg, " on database backends.")
-  } else {
-    msg <- paste0(msg, " for {backend}.")
-  }
+  verb <- if (context == "aggregate") "summarise" else "mutate"
+  msg <- "Translation of {.fun {f}} in {.fun {verb}} isn't supported on {backend}."
 
   function(...) {
     dots <- enexprs(...)
     f_call_str <- as_label(call2(f, !!!dots))
-    msg <- c(
-      msg,
-      i = "Use a combination of {.fun summarise} and {.fun left_join} instead:",
-      " " = "{.code df |> left_join(summarise(<col> = {f_call_str}))}."
-    )
-    cli_abort(msg)
+
+    if (context == "aggregate") {
+      hint <- c(
+        i = "Use a combination of {.fun distinct} and {.fun mutate} for the same result:",
+        " " = "{.code mutate(<col> = {f_call_str}) |> distinct(<col>)}"
+      )
+    } else {
+      hint <- c(
+        i = "Use a combination of {.fun summarise} and {.fun left_join} instead:",
+        " " = "{.code df |> left_join(summarise(<col> = {f_call_str}))}."
+      )
+    }
+
+    cli_abort(c(msg, hint), class = "dbplyr_error_unsupported_fn")
   }
 }
 

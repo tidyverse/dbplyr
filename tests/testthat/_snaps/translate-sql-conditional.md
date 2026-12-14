@@ -52,13 +52,13 @@
     Output
       <error/dbplyr_error_unsupported_arg>
       Error in `case_when()`:
-      ! Argument `.ptype` isn't supported on database backends.
+      ! Argument `.ptype` isn't supported on this backend.
     Code
       (expect_error(translate_sql(case_when(x == 1L ~ "yes", .size = 1), con = con)))
     Output
       <error/dbplyr_error_unsupported_arg>
       Error in `case_when()`:
-      ! Argument `.size` isn't supported on database backends.
+      ! Argument `.size` isn't supported on this backend.
 
 # long case_when is on multiple lines
 
@@ -127,7 +127,7 @@
     Output
       <error/dbplyr_error_unsupported_arg>
       Error in `case_match()`:
-      ! Argument `.ptype` isn't supported on database backends.
+      ! Argument `.ptype` isn't supported on this backend.
 
 # .x must be a symbol
 

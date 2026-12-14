@@ -54,5 +54,5 @@
       add_count(lazy_frame(g = 1), .drop = TRUE)
     Condition
       Error in `add_count()`:
-      ! Argument `.drop` isn't supported on database backends.
+      ! Argument `.drop` isn't supported on this backend.
 

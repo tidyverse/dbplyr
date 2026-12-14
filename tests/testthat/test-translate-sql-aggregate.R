@@ -7,8 +7,24 @@ test_that("aggregation functions warn once if na.rm = FALSE", {
   expect_no_warning(translate_sql(mean(x, na.rm = FALSE), con = con))
 })
 
-test_that("warns informatively with unsupported function", {
-  expect_snapshot(error = TRUE, sql_not_supported("cor")())
+test_that("sql_not_supported() reports unsupported functions", {
+  expect_error(
+    sql_not_supported("cor")(),
+    class = "dbplyr_error_unsupported_fn"
+  )
+  expect_snapshot(error = TRUE, {
+    sql_not_supported("cor")()
+    sql_not_supported("cor", backend = "Access")()
+  })
+})
+
+test_that("aggregate and window contexts suggest workarounds", {
+  expect_snapshot(error = TRUE, {
+    sql_not_supported("median", "aggregate", "SQL Server")(x)
+    sql_not_supported("median", "aggregate")(x)
+    sql_not_supported("median", "window", "Redshift")(x)
+    sql_not_supported("median", "window")(x)
+  })
 })
 
 test_that("quantile and median don't change without warning", {

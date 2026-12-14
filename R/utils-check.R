@@ -113,6 +113,40 @@ check_scalar_sql <- function(x, ..., arg = caller_arg(x), call = caller_env()) {
 
 # Other checks ------------------------------------------------------------
 
+#' Signal that a feature is not supported
+#'
+#' @description
+#' These helpers produce consistent error messages when a feature is not
+#' supported by a database backend. They are useful both when implementing
+#' dplyr verbs and when writing SQL translations for a new backend.
+#'
+#' * `check_unsupported_arg()` errors if an argument has a value that can't
+#'   be translated to SQL.
+#' * `check_unsupported_dots()` errors if the caller's `...` contains any
+#'   arguments. Call it inside the translation without forwarding `...`.
+#' * `stop_unsupported_verb()` errors that a dplyr verb is not supported on
+#'   database backends, optionally suggesting an alternative verb.
+#'
+#' @param x An argument supplied by the user.
+#' @param allowed The only supported value for `x`. If `NULL`, the argument
+#'   is not supported at all.
+#' @param allow_null Is `NULL` an allowed value for `x`?
+#' @param backend The name of the backend, used in the error message.
+#' @param f The name of the unsupported verb or function, as a string.
+#' @param with The name of an alternative verb to suggest instead.
+#' @param arg An argument name as a string. This argument will be mentioned
+#'   in error messages as the input that is at the origin of a problem.
+#' @param call The execution environment of a currently running function,
+#'   e.g. [caller_env()]. The function will be mentioned in error messages
+#'   as the source of the error.
+#' @param ... Reserved for future expansion; must be empty.
+#' @seealso [sql_not_supported()] for signalling that a function has no SQL
+#'   translation.
+#' @name backend_errors
+NULL
+
+#' @rdname backend_errors
+#' @export
 check_unsupported_arg <- function(
   x,
   allowed = NULL,
@@ -122,6 +156,8 @@ check_unsupported_arg <- function(
   arg = caller_arg(x),
   call = caller_env()
 ) {
+  check_dots_empty()
+
   if (is_missing(x)) {
     return()
   }
@@ -134,19 +170,12 @@ check_unsupported_arg <- function(
     return()
   }
 
+  backend <- backend %||% "this backend"
   if (is_null(allowed)) {
-    msg <- "Argument {.arg {arg}} isn't supported"
+    msg <- "Argument {.arg {arg}} isn't supported on {backend}."
   } else {
-    msg <- "{.code {arg} = {.val {x}}} isn't supported"
-  }
+    msg <- "{.code {arg} = {.val {x}}} isn't supported on {backend}."
 
-  if (is.null(backend)) {
-    msg <- paste0(msg, " on database backends.")
-  } else {
-    msg <- paste0(msg, " in {backend} translation.")
-  }
-
-  if (!is_null(allowed)) {
     if (allow_null) {
       allow_msg <- "It must be {.val {allowed}} or {.code NULL} instead."
     } else {
@@ -158,29 +187,42 @@ check_unsupported_arg <- function(
   cli_abort(msg, call = call, class = "dbplyr_error_unsupported_arg")
 }
 
-check_dots_unsupported <- function(..., call = caller_env()) {
-  if (missing(...)) {
+#' @rdname backend_errors
+#' @export
+check_unsupported_dots <- function(..., backend = NULL, call = caller_env()) {
+  check_dots_empty()
+
+  if (eval_bare(quote(base::...length()), caller_env()) == 0L) {
     return(invisible(NULL))
   }
 
+  backend <- backend %||% "this backend"
   cli_abort(
-    "Additional arguments aren't supported by this translation.",
-    call = call
+    "Additional arguments aren't supported on {backend}.",
+    call = call,
+    class = "dbplyr_error_unsupported_arg"
   )
 }
 
-stop_unsupported_function <- function(
+#' @rdname backend_errors
+#' @export
+stop_unsupported_verb <- function(
   f,
   ...,
   with = NULL,
+  backend = NULL,
   call = caller_env()
 ) {
+  check_dots_empty()
+
+  backend <- backend %||% "this backend"
   cli_abort(
     c(
-      "{.fun {f}} is not supported on database backends.",
+      "{.fun {f}} isn't supported on {backend}.",
       i = if (!is_null(with)) "Please use {.fun {with}} instead."
     ),
-    call = call
+    call = call,
+    class = "dbplyr_error_unsupported_verb"
   )
 }
 

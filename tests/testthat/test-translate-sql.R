@@ -106,6 +106,10 @@ test_that("n_distinct() errors on multiple columns (#1879)", {
     translate_sql(n_distinct(x, y), con = con, window = TRUE),
     error = TRUE
   )
+  expect_error(
+    translate_sql(n_distinct(x, call = y), con = con, window = FALSE),
+    class = "dbplyr_error_unsupported_arg"
+  )
 })
 
 test_that("na_if is translated to NULLIF (#211)", {

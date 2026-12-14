@@ -5,11 +5,13 @@
 * MySQL and MariaDB now translate lubridate period functions (e.g. `days()`, `months()`, `years()`) and duration functions (e.g. `ddays()`, `dhours()`) to `INTERVAL` expressions, and support `yday()`, `wday()`, `quarter()`, and `floor_date()` (@tejomaygadgil, #1863).
 * Redshift once again translates lubridate period functions (e.g. `days()`, `months()`, `years()`) with `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`, which Redshift doesn't support (#1869).
 * `c()` is now always evaluated locally during translation, so inline expressions like `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` now work as expected (#1870).
+* `check_unsupported_arg()`, `check_unsupported_dots()`, and `stop_unsupported_verb()` are now exported so backend authors can signal unsupported arguments and verbs with consistent error messages (#1865).
 * `n_distinct()` now errors if passed multiple columns, rather than silently treating the second argument as `na.rm` (#1879).
 * `sql_cast()` now generates SQL via the new `sql_cast_clause()` generic, so backends can customise cast syntax. The Postgres backend uses this to generate the more compact `::` operator, e.g. `("x")::INTEGER` (#1875).
 * `sql_cut()` now errors when `breaks` has zero values, instead of failing later with a subscript out of bounds error (#1868, @sims1253).
 * `sql_escape_infinity()` is a new generic that controls how `Inf` and `-Inf` are translated to SQL. The default errors, since most backends don't support the previous translation (`'Infinity'`), and methods now provide correct translations for DuckDB, Impala, Oracle, PostgreSQL, Redshift, Snowflake, Spark SQL, and SQLite. MySQL, MariaDB, and SQL Server give informative errors as they don't support infinite values (#1598, #1838, #1878).
 * `sql_escape_string()` now delegates to `DBI::dbQuoteString()` for real database connections, so backends whose drivers customize string quoting (e.g. BigQuery) once again generate valid string literals (#1862).
+* `sql_not_supported()` gains a `backend` argument to name the backend in error messages and a `context` argument to suggest workarounds for unsupported aggregate and window functions (#1865).
 * `sql_options(cte = TRUE)` now works when rendering or collecting a bare table or SQL query (#1891).
 * `sql_quote()` gains a `backslash` argument for escaping quotes and backslashes in SQL literals (#1862).
 * New `sql_table_create()` generic for backends that need custom `CREATE TABLE` syntax (#1867).

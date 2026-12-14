@@ -25,14 +25,14 @@
       translate_sql(quantile(x, 0.5, na.rm = TRUE), con = con, window = FALSE)
     Condition
       Error in `quantile()`:
-      ! Translation of `quantile()` in `summarise()` is not supported for SQL Server.
+      ! Translation of `quantile()` in `summarise()` isn't supported on SQL Server.
       i Use a combination of `distinct()` and `mutate()` for the same result:
         `mutate(<col> = quantile(x, 0.5, na.rm = TRUE)) |> distinct(<col>)`
     Code
       translate_sql(median(x, na.rm = TRUE), con = con, window = FALSE)
     Condition
       Error in `median()`:
-      ! Translation of `median()` in `summarise()` is not supported for SQL Server.
+      ! Translation of `median()` in `summarise()` isn't supported on SQL Server.
       i Use a combination of `distinct()` and `mutate()` for the same result:
         `mutate(<col> = median(x, na.rm = TRUE)) |> distinct(<col>)`
 
@@ -50,7 +50,7 @@
       translate_sql(month(x, label = TRUE, abbr = TRUE), con = con)
     Condition
       Error in `month()`:
-      ! `abbr = TRUE` isn't supported in SQL Server translation.
+      ! `abbr = TRUE` isn't supported on SQL Server.
       i It must be FALSE instead.
 
 ---
@@ -59,7 +59,7 @@
       translate_sql(quarter(x, fiscal_start = 5), con = con)
     Condition
       Error in `quarter()`:
-      ! `fiscal_start = 5` isn't supported in SQL Server translation.
+      ! `fiscal_start = 5` isn't supported on SQL Server.
       i It must be 1 instead.
 
 # custom clock functions translated correctly
@@ -68,7 +68,7 @@
       translate_sql(date_count_between(date_column_1, date_column_2, "year"), con = con)
     Condition
       Error in `date_count_between()`:
-      ! `precision = "year"` isn't supported on database backends.
+      ! `precision = "year"` isn't supported on this backend.
       i It must be "day" instead.
 
 ---
@@ -78,7 +78,7 @@
       con = con)
     Condition
       Error in `date_count_between()`:
-      ! `n = 5` isn't supported on database backends.
+      ! `n = 5` isn't supported on this backend.
       i It must be 1 instead.
 
 # difftime is translated correctly
@@ -87,7 +87,7 @@
       translate_sql(difftime(start_date, end_date, units = "auto"), con = con)
     Condition
       Error in `difftime()`:
-      ! `units = "auto"` isn't supported on database backends.
+      ! `units = "auto"` isn't supported on this backend.
       i It must be "days" instead.
 
 ---
@@ -96,7 +96,7 @@
       translate_sql(difftime(start_date, end_date, tz = "UTC", units = "days"), con = con)
     Condition
       Error in `difftime()`:
-      ! Argument `tz` isn't supported on database backends.
+      ! Argument `tz` isn't supported on this backend.
 
 # convert between bit and boolean as needed
 

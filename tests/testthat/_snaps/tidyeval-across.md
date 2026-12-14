@@ -115,7 +115,7 @@
       Error in `mutate()`:
       i In argument: `across(x, .unpack = TRUE)`
       Caused by error in `mutate()`:
-      ! `.unpack = TRUE` isn't supported on database backends.
+      ! `.unpack = TRUE` isn't supported on this backend.
       i It must be FALSE instead.
 
 # where() isn't suppored
