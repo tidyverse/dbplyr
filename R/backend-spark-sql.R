@@ -56,6 +56,25 @@ sql_escape_string.sql_dialect_spark_sql <- function(con, x) {
 }
 
 #' @export
+dbplyr_query_fields.sql_dialect_spark_sql <- function(con, sql, ...) {
+  if (is_table_path(sql)) {
+    # Databricks metric views require MEASURE() and reject SELECT *.
+    query <- sql_glue2(con, "SHOW COLUMNS IN {.tbl sql}")
+    fields <- tryCatch(
+      db_get_query(con, query, "Can't query fields."),
+      error = \(e) NULL
+    )
+
+    if (!is.null(fields)) {
+      return(fields[[1]])
+    }
+  }
+
+  # Spark can query files directly even when SHOW COLUMNS fails.
+  NextMethod()
+}
+
+#' @export
 sql_translation.sql_dialect_spark_sql <- function(con) {
   sql_variant(
     sql_translator(

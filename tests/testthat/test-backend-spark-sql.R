@@ -103,3 +103,43 @@ test_that("can escape Inf", {
   expect_equal(escape(Inf, con = con), sql("CAST('Infinity' AS DOUBLE)"))
   expect_equal(escape(-Inf, con = con), sql("CAST('-Infinity' AS DOUBLE)"))
 })
+
+test_that("Spark SQL discovers metric view columns without SELECT *", {
+  con <- simulate_spark_sql()
+  local_mocked_bindings(db_get_query = function(con, sql, ...) {
+    expect_equal(as.character(sql), "SHOW COLUMNS IN catalog.schema.metrics")
+    data.frame(col_name = c("year", "Total sales"))
+  })
+
+  expect_equal(
+    find_variables(con, I("catalog.schema.metrics")),
+    c("year", "Total sales")
+  )
+})
+
+test_that("Spark SQL falls back to a zero-row query for file paths", {
+  con <- simulate_spark_sql()
+  queries <- character()
+  local_mocked_bindings(db_get_query = function(con, sql, ...) {
+    queries <<- c(queries, as.character(sql))
+    if (startsWith(sql, "SHOW COLUMNS")) {
+      stop("TABLE_OR_VIEW_NOT_FOUND")
+    }
+    data.frame(x = integer())
+  })
+
+  expect_equal(find_variables(con, in_schema("json", "/tmp/data.json")), "x")
+  expect_equal(queries[[1]], "SHOW COLUMNS IN `json`.`/tmp/data.json`")
+  expect_match(queries[[2]], "FROM `json`.`/tmp/data.json`", fixed = TRUE)
+  expect_match(queries[[2]], "WHERE (0 = 1)", fixed = TRUE)
+})
+
+test_that("Spark SQL still probes SQL queries for their fields", {
+  con <- simulate_spark_sql()
+  local_mocked_bindings(db_get_query = function(con, sql, ...) {
+    expect_match(as.character(sql), "WHERE (0 = 1)", fixed = TRUE)
+    data.frame(x = integer())
+  })
+
+  expect_equal(find_variables(con, sql("SELECT 1 AS x")), "x")
+})
