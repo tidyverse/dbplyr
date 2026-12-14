@@ -5,6 +5,16 @@
     Output
       <SQL> COLLECT STATISTICS "schema"."tbl"
 
+# filter_out() avoids boolean values (#1860)
+
+    Code
+      filter_out(lf, x == 1, y == 3)
+    Output
+      <SQL>
+      SELECT "df".*
+      FROM "df"
+      WHERE (CASE WHEN ("x" = 1.0 AND "y" = 3.0) THEN 0 ELSE 1 END = 1)
+
 # head translated to TOP
 
     Code

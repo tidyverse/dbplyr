@@ -160,6 +160,14 @@ sql_translation.sql_dialect_teradata <- function(con) {
       paste = sql_paste_infix(" ", "||", function(x) x),
       paste0 = sql_paste_infix("", "||", function(x) x),
       row_number = win_rank("ROW_NUMBER", empty_order = TRUE),
+      is_distinct_from = function(x, y) {
+        # Teradata has no boolean type, so predicates can't be used as values.
+        if (isTRUE(y)) {
+          sql_glue("CASE WHEN ({x}) THEN 0 ELSE 1 END = 1")
+        } else {
+          base_odbc_scalar$is_distinct_from(x, y)
+        }
+      },
 
       # lubridate ---------------------------------------------------------------
       # https://en.wikibooks.org/wiki/SQL_Dialects_Reference/Functions_and_expressions/Date_and_time_functions
