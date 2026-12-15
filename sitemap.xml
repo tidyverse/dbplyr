@@ -35,6 +35,7 @@
 <url><loc>https://dbplyr.tidyverse.org/reference/backend-spark-sql.html</loc></url>
 <url><loc>https://dbplyr.tidyverse.org/reference/backend-sqlite.html</loc></url>
 <url><loc>https://dbplyr.tidyverse.org/reference/backend-teradata.html</loc></url>
+<url><loc>https://dbplyr.tidyverse.org/reference/backend_errors.html</loc></url>
 <url><loc>https://dbplyr.tidyverse.org/reference/bind_queries.html</loc></url>
 <url><loc>https://dbplyr.tidyverse.org/reference/build_sql.html</loc></url>
 <url><loc>https://dbplyr.tidyverse.org/reference/collapse.tbl_sql.html</loc></url>

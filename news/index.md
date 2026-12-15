@@ -1,6 +1,116 @@
 # Changelog
 
+## dbplyr 2.6.1
+
+CRAN release: 2026-12-15
+
+### Bug fixes
+
+- [`c()`](https://rdrr.io/r/base/c.html) is now always evaluated locally
+  during translation, so inline expressions like
+  `filter(x %in% c(as.character(1:4), LETTERS[1:4]))` work as expected
+  ([\#1870](https://github.com/tidyverse/dbplyr/issues/1870)).
+- [`n_distinct()`](https://dplyr.tidyverse.org/reference/n_distinct.html)
+  now raises an error when passed multiple columns instead of silently
+  treating the second argument as `na.rm`
+  ([\#1879](https://github.com/tidyverse/dbplyr/issues/1879)).
+- `sql_cut()` now errors when `breaks` is empty instead of failing later
+  with a “subscript out of bounds” error
+  ([\#1868](https://github.com/tidyverse/dbplyr/issues/1868),
+  [@sims1253](https://github.com/sims1253)).
+- `sql_options(cte = TRUE)` now works when rendering or collecting a
+  bare table or SQL query
+  ([\#1891](https://github.com/tidyverse/dbplyr/issues/1891)).
+- [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  once again lets you call a function with the same name as a variable
+  created earlier in the same call, e.g.,
+  `summarise(sum = sum(x), sum2 = sum(x^2))`
+  ([\#1859](https://github.com/tidyverse/dbplyr/issues/1859)).
+
+### SQL literals
+
+- String literals on Hive, Impala, MySQL/MariaDB, Redshift, Snowflake,
+  and Spark SQL now use backslash escaping, so embedded quotes and
+  backslashes are preserved
+  ([\#1862](https://github.com/tidyverse/dbplyr/issues/1862)).
+- [`sql_escape_infinity()`](https://dbplyr.tidyverse.org/reference/escape.md)
+  is a new generic that controls how `Inf` and `-Inf` are translated to
+  SQL. The default method raises an error because most backends don’t
+  support the previous translation (`'Infinity'`). DuckDB, Impala,
+  Oracle, PostgreSQL, Redshift, Snowflake, Spark SQL, and SQLite now
+  have correct translations. MySQL, MariaDB, and SQL Server give
+  informative errors because they don’t support infinite values
+  ([\#1598](https://github.com/tidyverse/dbplyr/issues/1598),
+  [\#1838](https://github.com/tidyverse/dbplyr/issues/1838),
+  [\#1878](https://github.com/tidyverse/dbplyr/issues/1878)).
+- [`sql_escape_string()`](https://dbplyr.tidyverse.org/reference/escape.md)
+  now delegates to
+  [`DBI::dbQuoteString()`](https://dbi.r-dbi.org/reference/dbQuoteString.html)
+  for real database connections, so backends whose drivers customize
+  string quoting (e.g., BigQuery) once again generate valid string
+  literals ([\#1862](https://github.com/tidyverse/dbplyr/issues/1862)).
+- [`sql_quote()`](https://dbplyr.tidyverse.org/reference/sql_quote.md)
+  gains a `backslash` argument for escaping quotes and backslashes in
+  SQL literals
+  ([\#1862](https://github.com/tidyverse/dbplyr/issues/1862)).
+
+### Backend-specific improvements
+
+- You can now use
+  [`tbl()`](https://dplyr.tidyverse.org/reference/tbl.html) with
+  Databricks metric views without supplying `vars`
+  ([@wklimowicz](https://github.com/wklimowicz),
+  [\#1897](https://github.com/tidyverse/dbplyr/issues/1897)).
+- MySQL and MariaDB now translate lubridate period functions (e.g.,
+  `days()`, [`months()`](https://rdrr.io/r/base/weekday.POSIXt.html),
+  `years()`) and duration functions (e.g., `ddays()`, `dhours()`) to
+  `INTERVAL` expressions. They also support `yday()`, `wday()`,
+  `quarter()`, and `floor_date()`
+  ([@tejomaygadgil](https://github.com/tejomaygadgil),
+  [\#1863](https://github.com/tidyverse/dbplyr/issues/1863)).
+- Redshift once again translates lubridate period functions (e.g.,
+  `days()`, [`months()`](https://rdrr.io/r/base/weekday.POSIXt.html),
+  `years()`) using `CAST(... AS INTERVAL)` instead of `MAKE_INTERVAL()`,
+  which Redshift doesn’t support
+  ([\#1869](https://github.com/tidyverse/dbplyr/issues/1869)).
+- The SAP HANA backend now creates temporary tables with
+  `CREATE LOCAL TEMPORARY COLUMN TABLE`, so
+  [`copy_to()`](https://dplyr.tidyverse.org/reference/copy_to.html) and
+  [`compute()`](https://dplyr.tidyverse.org/reference/compute.html) work
+  ([\#1867](https://github.com/tidyverse/dbplyr/issues/1867)).
+- Teradata now supports
+  [`filter_out()`](https://dplyr.tidyverse.org/reference/filter.html)
+  ([@rplsmn](https://github.com/rplsmn),
+  [\#1860](https://github.com/tidyverse/dbplyr/issues/1860)).
+
+### Extensions
+
+- [`check_unsupported_arg()`](https://dbplyr.tidyverse.org/reference/backend_errors.md),
+  [`check_unsupported_dots()`](https://dbplyr.tidyverse.org/reference/backend_errors.md),
+  and
+  [`stop_unsupported_verb()`](https://dbplyr.tidyverse.org/reference/backend_errors.md)
+  are now exported so backend authors can signal unsupported arguments
+  and verbs with consistent error messages
+  ([\#1865](https://github.com/tidyverse/dbplyr/issues/1865)).
+- [`sql_cast()`](https://dbplyr.tidyverse.org/reference/sql_translation_scalar.md)
+  now generates SQL via the new
+  [`sql_cast_clause()`](https://dbplyr.tidyverse.org/reference/db-sql.md)
+  generic, so backends can customize cast syntax. The PostgreSQL backend
+  uses this generic to generate more compact casts with the `::`
+  operator, e.g., `("x")::INTEGER`
+  ([\#1875](https://github.com/tidyverse/dbplyr/issues/1875)).
+- [`sql_not_supported()`](https://dbplyr.tidyverse.org/reference/sql_translation_agg.md)
+  gains a `backend` argument to name the backend in error messages and a
+  `context` argument to suggest workarounds for unsupported aggregate
+  and window functions
+  ([\#1865](https://github.com/tidyverse/dbplyr/issues/1865)).
+- [`sql_table_create()`](https://dbplyr.tidyverse.org/reference/db-sql.md)
+  is a new generic for backends that need custom `CREATE TABLE` syntax
+  ([\#1867](https://github.com/tidyverse/dbplyr/issues/1867)).
+
 ## dbplyr 2.6.0
+
+CRAN release: 2026-06-17
 
 ### Lifecycle changes
 
@@ -487,6 +597,10 @@ backend developers:
 - [`summarise()`](https://dplyr.tidyverse.org/reference/summarise.html)
   reports grouping immediately, rather than when the SQL is generated
   ([\#1721](https://github.com/tidyverse/dbplyr/issues/1721)).
+- `x$y$z` again translates as `x.y.z`, which is required for nested
+  protobuf field access in {bigrquery}
+  ([@michaelchirico](https://github.com/michaelchirico),
+  [\#1881](https://github.com/tidyverse/dbplyr/issues/1881)).
 
 ## dbplyr 2.5.2
 

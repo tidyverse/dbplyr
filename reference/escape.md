@@ -28,6 +28,8 @@ sql_escape_datetime(con, x)
 
 sql_escape_string(con, x)
 
+sql_escape_infinity(con, x)
+
 sql_escape_raw(con, x)
 
 sql_vector(x, parens = NA, collapse = " ", con = NULL)
@@ -99,9 +101,9 @@ sql_escape_logical(con, c(TRUE, FALSE, NA))
 #> <SQL> FALSE
 #> <SQL> NULL
 sql_escape_date(con, Sys.Date())
-#> <SQL> '2026-06-17'
+#> <SQL> '2026-12-15'
 sql_escape_date(con, Sys.time())
-#> <SQL> '2026-06-17 22:18:01.123306'
+#> <SQL> '2026-12-15 13:38:02.163936'
 sql_escape_raw(con, charToRaw("hi"))
 #> <SQL> X'6869'
 ```
