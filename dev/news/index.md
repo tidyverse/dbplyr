@@ -2,6 +2,10 @@
 
 ## dbplyr (development version)
 
+## dbplyr 2.6.1
+
+CRAN release: 2026-12-15
+
 ### Bug fixes
 
 - [`c()`](https://rdrr.io/r/base/c.html) is now always evaluated locally
