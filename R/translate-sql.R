@@ -115,6 +115,13 @@ translate_sql_ <- function(
     on.exit(set_current_context(old_context), add = TRUE)
   }
 
+  if (!window && purrr::some(dots, expr_uses_sql, "sql_win")) {
+    cli_abort(
+      "{.fun sql_win} is only available in a windowed ({.fun mutate}) context",
+      call = NULL
+    )
+  }
+
   if (window) {
     old_group <- set_win_current_group(vars_group)
     on.exit(set_win_current_group(old_group), add = TRUE)

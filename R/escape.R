@@ -287,6 +287,18 @@ escape.sql <- function(x, parens = NULL, collapse = NULL, con = NULL) {
   sql_vector(x, isTRUE(parens), collapse, con = con)
 }
 
+#' @export
+escape.sql_win <- function(x, parens = NULL, collapse = NULL, con = NULL) {
+  over <- win_over(
+    sql(unclass(x)),
+    partition = win_current_group(),
+    order = win_current_order(),
+    frame = win_current_frame(),
+    con = con
+  )
+  sql_vector(over, isTRUE(parens), collapse, con = con)
+}
+
 # list --------------------------------------------------------------------
 
 #' @export

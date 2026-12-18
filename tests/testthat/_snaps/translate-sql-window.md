@@ -135,3 +135,42 @@
       Error in `window_frame()`:
       ! `to` must be a whole number, not an integer vector.
 
+# sql_win() uses the current group, order, and frame (#1526)
+
+    Code
+      mutate(lf, z = sql_win("FIRST_VALUE(y)"))
+    Output
+      <SQL>
+      SELECT *, FIRST_VALUE(y) OVER () AS "z"
+      FROM "df"
+    Code
+      mutate(window_frame(window_order(group_by(lf, g), x), -Inf, -1), z = sql_win(
+        "COLLECT_LIST(y)"))
+    Output
+      <SQL>
+      SELECT
+        *,
+        COLLECT_LIST(y) OVER (PARTITION BY "g" ORDER BY "x" ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS "z"
+      FROM "df"
+
+# filter() computes sql_win() in a subquery
+
+    Code
+      filter(group_by(lf, g), sql_win("MAX(x)") == x)
+    Output
+      <SQL>
+      SELECT "g", "x"
+      FROM (
+        SELECT *, MAX(x) OVER (PARTITION BY "g") AS "col01"
+        FROM "df"
+      ) AS "q01"
+      WHERE ("col01" = "x")
+
+# sql_win() errors in summarise()
+
+    Code
+      summarise(group_by(lf, g), y = sql_win("SUM(x)") + 1)
+    Condition
+      Error:
+      ! `sql_win()` is only available in a windowed (`mutate()`) context
+

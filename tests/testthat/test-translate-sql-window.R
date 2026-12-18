@@ -397,3 +397,49 @@ test_that("name windows only if supported", {
     )
   )
 })
+
+test_that("sql_win() uses the current group, order, and frame (#1526)", {
+  lf <- lazy_frame(g = 1, x = 1, y = 1)
+
+  expect_snapshot({
+    lf |> mutate(z = sql_win("FIRST_VALUE(y)"))
+    lf |>
+      group_by(g) |>
+      window_order(x) |>
+      window_frame(-Inf, -1) |>
+      mutate(z = sql_win("COLLECT_LIST(y)"))
+  })
+
+  mf <- memdb_frame(g = c(1, 1, 2), x = c(1, 2, 4))
+  out <- mf |>
+    group_by(g) |>
+    mutate(y = sql_win("SUM(x)")) |>
+    arrange(x) |>
+    pull(y)
+  expect_equal(out, c(3, 3, 4))
+})
+
+test_that("sql_win() respects order_by()", {
+  mf <- memdb_frame(x = 1:3)
+
+  out <- mf |>
+    mutate(y = order_by(desc(x), sql_win("ROW_NUMBER()"))) |>
+    arrange(x) |>
+    pull(y)
+  expect_equal(out, 3:1)
+})
+
+test_that("filter() computes sql_win() in a subquery", {
+  lf <- lazy_frame(g = 1, x = 1)
+
+  expect_snapshot(lf |> group_by(g) |> filter(sql_win("MAX(x)") == x))
+})
+
+test_that("sql_win() errors in summarise()", {
+  lf <- lazy_frame(g = 1, x = 1)
+
+  expect_snapshot(
+    lf |> group_by(g) |> summarise(y = sql_win("SUM(x)") + 1),
+    error = TRUE
+  )
+})

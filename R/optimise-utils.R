@@ -31,13 +31,13 @@ any_expr_uses_sql <- function(dots) {
   purrr::some(dots, expr_uses_sql)
 }
 
-expr_uses_sql <- function(x) {
-  if (is.sql(x)) {
+expr_uses_sql <- function(x, class = "sql") {
+  if (inherits(x, class)) {
     return(TRUE)
   }
   if (!is_call(x)) {
     return(FALSE)
   }
 
-  any(purrr::map_lgl(as.list(x[-1]), expr_uses_sql))
+  any(purrr::map_lgl(as.list(x[-1]), expr_uses_sql, class))
 }

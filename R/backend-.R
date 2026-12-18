@@ -647,6 +647,9 @@ base_win <- sql_translator(
     old <- set_win_current_order(order_by)
     on.exit(set_win_current_order(old))
 
+    if (inherits(expr, "sql_win")) {
+      expr <- escape(expr, con = sql_current_con())
+    }
     expr
   }
 )
