@@ -1,5 +1,7 @@
 # dbplyr (development version)
 
+* New `sql_win()` marks literal SQL as a window function, so that dbplyr adds an `OVER` clause that uses the current `group_by()`, `window_order()`, and `window_frame()` (#1526).
+
 # dbplyr 2.6.1
 
 ## Bug fixes

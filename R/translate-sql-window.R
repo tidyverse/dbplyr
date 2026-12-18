@@ -403,7 +403,8 @@ uses_window_fun <- function(x, con, lq) {
   check_list(x)
 
   calls <- unlist(lapply(x, all_calls))
-  any(calls %in% window_funs(con))
+  any(calls %in% window_funs(con)) ||
+    purrr::some(x, expr_uses_sql, "sql_win")
 }
 
 window_funs <- function(con = simulate_dbi()) {
@@ -438,6 +439,11 @@ is_aggregating <- function(x, non_group_cols, agg_f) {
 #' translate_window_where(quote(rank() > cumsum(AB)))
 translate_window_where <- function(expr, window_funs = NULL) {
   window_funs <- window_funs %||% window_funs()
+
+  if (inherits(expr, "sql_win")) {
+    name <- unique_column_name()
+    return(window_where(sym(name), set_names(list(expr), name)))
+  }
 
   switch(
     typeof(expr),

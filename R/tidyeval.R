@@ -261,7 +261,7 @@ partial_eval_call <- function(call, data, env) {
       eval_bare(call[[2]], env)
     } else if (is_call(call, "remote")) {
       call[[2]]
-    } else if (is_call(call, "sql")) {
+    } else if (is_call(call, c("sql", "sql_win"))) {
       eval_bare(call, env = env)
     } else if (is_call(call, "c")) {
       # `c()` has no useful SQL translation so is always evaluated locally

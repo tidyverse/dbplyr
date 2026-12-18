@@ -2,21 +2,32 @@
 % Please edit documentation in R/sql.R
 \name{sql}
 \alias{sql}
+\alias{sql_win}
 \alias{is.sql}
 \title{Literal SQL escaping}
 \usage{
 sql(...)
+
+sql_win(expr)
 
 is.sql(x)
 }
 \arguments{
 \item{...}{Character vectors that will be combined into a single SQL vector.}
 
+\item{expr}{A string containing a call to a SQL window function.}
+
 \item{x}{Object to check if it is an sql object.}
 }
 \description{
 Use \code{sql()} to declare that a string is literal SQL and should be used
 as is, without quoting.
+}
+\details{
+Use \code{sql_win()} for literal SQL that calls a window function. In \code{mutate()}
+and \code{filter()}, dbplyr adds an \code{OVER} clause built from the grouping set by
+\code{group_by()}, the ordering set by \code{window_order()}, and the frame set by
+\code{window_frame()}.
 }
 \examples{
 library(dplyr, warn.conflicts = FALSE)
@@ -27,4 +38,11 @@ is.sql(sql("x + 1"))
 # You can use it when you need to insert some literal SQL in a query
 db <- memdb_frame(x = 1:3)
 db |> mutate(y = sql("CAST(x as VARCHAR)"))
+
+# sql_win() adds an OVER clause that uses the current window
+lf <- lazy_frame(g = 1, x = 1)
+lf |>
+  group_by(g) |>
+  window_order(x) |>
+  mutate(y = sql_win("FIRST_VALUE(x)"))
 }
