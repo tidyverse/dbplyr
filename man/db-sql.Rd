@@ -17,6 +17,7 @@
 \alias{sql_indent_subquery}
 \alias{sql_query_rows}
 \alias{sql_returning_cols}
+\alias{dbplyr_query_fields}
 \alias{sql_cast_clause}
 \alias{sql_query_multi_join}
 \alias{sql_query_join}
@@ -60,6 +61,8 @@ sql_indent_subquery(from, con, lvl = 0)
 sql_query_rows(con, sql, ...)
 
 sql_returning_cols(con, cols, table, ...)
+
+dbplyr_query_fields(con, sql, ...)
 
 sql_cast_clause(con, x, type)
 
@@ -147,6 +150,9 @@ first n elements are used to generate the plan and the final element
 is used to return the query plan.
 \item \code{sql_query_fields()} generates SQL for a 0-row result that is used to
 capture field names in \code{\link[=tbl_sql]{tbl_sql()}}
+\item \code{dbplyr_query_fields()} executes the field discovery query and returns a
+character vector of field names. Override this when a dialect needs
+custom query execution or result processing beyond \code{\link[=sql_query_fields]{sql_query_fields()}}.
 \item \code{sql_query_save(con, sql)} generates SQL for saving a query into a
 (temporary) table.
 \item \code{sql_query_wrap(con, from)} generates SQL for wrapping a query into a

@@ -1,5 +1,7 @@
 # dbplyr (development version)
 
+* `dbplyr_query_fields()` is now exported so custom SQL dialects can customize both field discovery queries and how field names are extracted from the result (#1901).
+
 # dbplyr 2.6.1
 
 ## Bug fixes
