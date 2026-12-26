@@ -43,3 +43,25 @@ test_that("sql_query_save generates expected SQL", {
   expect_snapshot(sql_query_save(con, sql, "tbl"))
   expect_snapshot(sql_query_save(con, sql, "tbl", temporary = FALSE))
 })
+
+test_that("dbplyr_query_fields() is exported and dispatches on custom dialects", {
+  expect_true("dbplyr_query_fields" %in% getNamespaceExports("dbplyr"))
+
+  dialect <- new_sql_dialect(
+    "custom_fields",
+    quote_identifier = function(x) sql_quote(x, '"')
+  )
+  con <- with_dialect(simulate_dbi(), dialect)
+
+  local_methods(
+    dbplyr_query_fields.sql_dialect_custom_fields = function(con, sql, ...) {
+      c("custom_a", "custom_b")
+    }
+  )
+
+  expect_equal(
+    dbplyr_query_fields(con, as_table_source("my_tbl", con = con)),
+    c("custom_a", "custom_b")
+  )
+  expect_equal(find_variables(con, "my_tbl"), c("custom_a", "custom_b"))
+})
