@@ -1,5 +1,7 @@
 # dbplyr (development version)
 
+* `copy_to()` now respects `in_transaction` when copying within the same database. If you already have a transaction open and your database doesn't support nested transactions, use `in_transaction = FALSE`.
+
 # dbplyr 2.6.1
 
 ## Bug fixes
