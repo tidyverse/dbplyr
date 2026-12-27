@@ -78,6 +78,7 @@ copy_to.src_sql <- function(
       unique_indexes = unique_indexes,
       indexes = indexes,
       analyze = analyze,
+      in_transaction = in_transaction,
       ...
     )
   } else {

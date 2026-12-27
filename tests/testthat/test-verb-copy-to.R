@@ -42,6 +42,32 @@ test_that("overwrite flag works when copying *within* db sources", {
   expect_equal(collect(out), df2)
 })
 
+test_that("same-source copies respect in_transaction", {
+  con <- local_sqlite_connection()
+  src <- copy_to(con, tibble(x = c(1L, 1L)), "src")
+  copy_to(con, tibble(x = 2L), "dest", temporary = FALSE)
+
+  expect_error(
+    copy_to(
+      con,
+      src,
+      "dest",
+      temporary = FALSE,
+      overwrite = TRUE,
+      unique_indexes = list("x")
+    ),
+    "Can't create index",
+    class = "rlang_error"
+  )
+  expect_equal(DBI::dbReadTable(con, "dest")$x, 2L)
+
+  DBI::dbBegin(con)
+  copy_to(con, src, "other", in_transaction = FALSE)
+  expect_equal(DBI::dbReadTable(con, "other")$x, c(1L, 1L))
+  DBI::dbRollback(con)
+  expect_false(DBI::dbExistsTable(con, "other"))
+})
+
 test_that("can create a new table in non-default schema", {
   con <- local_sqlite_con_with_aux()
 
